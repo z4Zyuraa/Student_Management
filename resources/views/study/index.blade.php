@@ -243,6 +243,7 @@
                 <select id="timer-course">
 
                     <option value="">Personal / General Study</option>
+                    <option value="">Personal / Exam Study</option>
 
                     @foreach ($courses as $course)
 

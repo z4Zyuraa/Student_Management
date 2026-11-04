@@ -53,18 +53,28 @@
 
                 <div class="z-panel-heading">
                     <div>
-                        <h2>Semester Management</h2>
-                        <p>Create and organize your academic periods.</p>
+                        <h2>{{ $editingSemester ? 'Edit Semester' : 'Semester Management' }}</h2>
+                        <p>{{  $editingSemester 
+                                ? 'Update Your Semester information.'
+                                : 'Create and Organize your academic periods.'}}
+                        </p>
                     </div>
                 </div>
 
                 <form
                     id="semester-form"
-                    action="{{ route('academic.semesters.store') }}"
+                    action="{{ $editingSemester 
+                        ? route('academic.semesters.update', $editingSemester)
+                        : route('academic.semesters.store') }}"
                     method="POST"
                     class="academic-form">
 
                     @csrf
+
+                    @if ($editingSemester)
+                        @method('PATCH')
+                        
+                    @endif
 
                     <div class="academic-field">
                         <label for="semester-name">Semester Name</label>
@@ -72,7 +82,7 @@
                             id="semester-name"
                             type="text"
                             name="name"
-                            value="{{ old('name') }}"
+                            value="{{ old('name', $editingSemester?->name) }}"
                             placeholder="Example: Semester Ganjil"
                             required>
                     </div>
@@ -85,7 +95,7 @@
                                 id="academic-year"
                                 type="text"
                                 name="academic_year"
-                                value="{{ old('academic_year') }}"
+                                value="{{ old('academic_year', $editingSemester?->academic_year) }}"
                                 placeholder="2026/2027"
                                 pattern="[0-9]{4}/[0-9]{4}"
                                 title="Use the format 2026/2027"
@@ -98,12 +108,12 @@
                                 <option value="">Select period</option>
 
                                 <option value="Ganjil"
-                                    @selected(old('term') === 'Ganjil')>
+                                    @selected(old('term', $editingSemester?->term) === 'Ganjil')>
                                     Ganjil
                                 </option>
 
                                 <option value="Genap"
-                                    @selected(old('term') === 'Genap')>
+                                    @selected(old('term', $editingSemester?->term) === 'Genap')>
                                     Genap
                                 </option>
                             </select>
@@ -119,7 +129,7 @@
                                 id="start-date"
                                 type="date"
                                 name="start_date"
-                                value="{{ old('start_date') }}">
+                                value="{{ old('start_date', $editingSemester?->start_date) }}">
                         </div>
 
                         <div class="academic-field">
@@ -128,7 +138,7 @@
                                 id="end-date"
                                 type="date"
                                 name="end_date"
-                                value="{{ old('end_date') }}">
+                                value="{{ old('end_date', $editingSemester?->end_date) }}">
                         </div>
 
                     </div>
@@ -138,15 +148,24 @@
                             type="checkbox"
                             name="is_active"
                             value="1"
-                            @checked(old('is_active'))>
+                            @checked(old('is_active', $editingSemester?->is_active ?? false))>
 
                         <span>Set as active semester</span>
                     </label>
 
                     <button type="submit" class="academic-primary-btn full-btn">
-                        Save Semester
+                        {{ $editingSemester ? 'Update Semester' : 'Save Semester' }}
                     </button>
 
+                    @if ($editingSemester)
+                        <a
+                            href="{{ route('academic.index', ['semester' => $editingSemester->id]) }}"
+                            class="text-action"
+                            style="display: inline-block; margin-top: 12px;">
+                            Cancel Edit
+                        </a>
+                    @endif
+                    
                 </form>
 
             </section>
@@ -211,6 +230,28 @@
                                     </form>
                                 @endif
 
+                                <a
+                                    href="{{ route('academic.index', [
+                                        'semester' => $semester->id, 
+                                        'edit_semester' => $semester->id]) }}#semester-form"
+                                        class="text-action">
+                                        Edit
+                                </a>
+
+                                <form
+                                    action="{{ route('academic.semesters.destroy', $semester) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('PERHATIAN! Menghapus semester ini juga akan menghapus seluruh mata kuliah dan target belajar mingguan yang terhubung. Tugas dan sesi belajar tetap tersimpan, tetapi tidak lagi terhubung dengan mata kuliah. Apakah kamu yakin ingin melanjutkan?')"
+                                    style="display: inline; margin: 0;">
+
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="text-action delete-action">
+                                        Delete
+                                    </button>
+                                </form>
+
                             </div>
 
                         </div>
@@ -243,7 +284,7 @@
 
                 <div class="z-panel-heading">
                     <div>
-                        <h2>Add a Course</h2>
+                        <h2>{{ $editingCourse ? 'Edit Course' : 'Add a Course' }}</h2>
 
                         <p>
                             @if ($selectedSemester)
@@ -260,11 +301,17 @@
                 @if ($selectedSemester)
 
                     <form
-                        action="{{ route('academic.courses.store') }}"
+                        action="{{ $editingCourse
+                            ? route('academic.courses.update', $editingCourse)
+                            : route('academic.courses.store') }}"
                         method="POST"
                         class="academic-form">
 
                         @csrf
+
+                        @if ($editingCourse)
+                            @method('PATCH')
+                        @endif
 
                         <input
                             type="hidden"
@@ -278,7 +325,7 @@
                                 id="course-name"
                                 type="text"
                                 name="name"
-                                value="{{ old('name') }}"
+                                value="{{ old('name', $editingCourse?->name) }}"
                                 placeholder="Example: Pemrograman Web"
                                 required>
                         </div>
@@ -292,7 +339,7 @@
                                     id="course-code"
                                     type="text"
                                     name="code"
-                                    value="{{ old('code') }}"
+                                    value="{{ old('code', $editingCourse?->code) }}"
                                     placeholder="Example: IF204">
                             </div>
 
@@ -304,7 +351,7 @@
                                     type="number"
                                     name="sks"
                                     id="course-sks"
-                                    value="{{ old('sks', 2) }}"
+                                    value="{{ old('sks', $editingCourse?->sks ?? 2) }}"
                                     min="1"
                                     max="8"
                                     required>
@@ -319,7 +366,7 @@
                                 id="lecturer"
                                 type="text"
                                 name="lecturer"
-                                value="{{ old('lecturer') }}"
+                                value="{{ old('lecturer', $editingCourse?->lecturer) }}"
                                 placeholder="Lecturer's name">
                         </div>
 
@@ -330,11 +377,12 @@
                                 <option value="">Not scheduled yet</option>
 
                                 @foreach (['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'] as $day)
-                                    <option
+                                    <option>
                                         value="{{ $day }}"
-                                        @selected(old('day_of_week') === $day)>
+                                        @selected(old('day_of_week', $editingCourse?->day_of_week) === $day)
                                         {{ $day }}
                                     </option>
+                                    
                                 @endforeach
                             </select>
                         </div>
@@ -347,7 +395,7 @@
                                     id="start-time"
                                     type="time"
                                     name="start_time"
-                                    value="{{ old('start_time') }}">
+                                    value="{{ old('start_time', $editingCourse?->start_time ? substr($editingCourse->start_time, 0, 5) : '') }}">
                             </div>
 
                             <div class="academic-field">
@@ -356,7 +404,7 @@
                                     id="end-time"
                                     type="time"
                                     name="end_time"
-                                    value="{{ old('end_time') }}">
+                                    value="{{ old('end_time', $editingCourse?->end_time ? substr($editingCourse->end_time, 0, 5) : '') }}">
                             </div>
 
                         </div>
@@ -369,7 +417,7 @@
                                     id="room"
                                     type="text"
                                     name="room"
-                                    value="{{ old('room') }}"
+                                    value="{{ old('room', $editingCourse?->room) }}"
                                     placeholder="Example: Lab 2">
                             </div>
 
@@ -380,14 +428,24 @@
                                     class="color-input"
                                     type="color"
                                     name="color"
-                                    value="{{ old('color', '#786BF6') }}">
+                                    value="{{ old('color', $editingCourse?->color ?? '#786BF6') }}">
                             </div>
 
                         </div>
 
                         <button type="submit" class="academic-primary-btn full-btn">
-                            + Add Course
+                            {{ $editingCourse ? 'Update Course' : '+ Add Course' }}
                         </button>
+
+                        @if ($editingCourse)
+                            <a
+                                href="{{ route('academic.index', ['semester' => $selectedSemester->id]) }}"
+                                class="text-action"
+                                style="text-align: center;">
+
+                                Cancel Edit
+                            </a>
+                        @endif
 
                     </form>
 
@@ -463,6 +521,31 @@
                                         @endif
                                     </small>
 
+                                </div>
+
+                                <div class="course-actions">
+                                    <a
+                                        href="{{ route('academic.index', [
+                                            'semester' => $selectedSemester->id,
+                                            'edit_course' => $course->id
+                                        ]) }}#course-form"
+                                        class="text-action">
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="{{ route('academic.courses.destroy', $course) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus mata kuliah ini? Target belajar mingguan terkait juga akan terhapus. Tugas dan sesi belajar tetap tersimpan, tetapi tidak lagi terhubung ke mata kuliah ini.')"
+                                        style="display: inline; margin: 0;">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit" class="text-action">
+                                            Delete
+                                        </button>
+                                    </form>
                                 </div>
 
                             </div>

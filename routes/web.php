@@ -34,6 +34,26 @@ Route::post('/academic/courses', [
     'storeCourse',
 ])->name('academic.courses.store');
 
+Route::patch('/academic/courses/{course}', [
+    AcademicController::class,
+    'updateCourse',
+])->name('academic.courses.update');
+
+Route::delete('/academic/courses/{course}', [
+    AcademicController::class,
+    'destroyCourse',
+])->name('academic.courses.destroy');
+
+Route::patch('/academic/semesters/{semester}', [
+    AcademicController::class,
+    'updateSemester',
+])->name('academic.semesters.update');
+
+Route::delete('/academic/semesters/{semester}', [
+    AcademicController::class,
+    'destroySemester',
+])->name('academic.semesters.destroy');
+
 Route::get('/finance', [
     FinanceController::class,
     'index',

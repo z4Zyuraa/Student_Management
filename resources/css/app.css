@@ -1,16 +1,17 @@
-
 /* =========================
-   1. GLOBAL
+   1. GLOBAL - VINTAGE PALETTE
 ========================= */
 
 :root {
-    --primary: #6c63f5;
-    --primary-light: #eeedff;
-    --text-main: #25263a;
-    --text-muted: #85879b;
-    --border: #ececf3;
-    --page-bg: #f7f8fc;
-    --white: #ffffff;
+    --primary: #B66B45;
+    --primary-light: #F3E4D7;
+
+    --text-main: #302B26;
+    --text-muted: #817563;
+
+    --border: #D8C9B2;
+    --page-bg: #F3EBDD;
+    --white: #FBF7EF;
 }
 
 * {
@@ -3872,4 +3873,1925 @@ svg {
         align-items: flex-start;
         flex-direction: column;
     }
+}
+
+/* =========================================
+   ZENORA - VINTAGE TYPOGRAPHY
+========================================= */
+
+body {
+    font-family: 'Lora', serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: 'Lora', serif;
+}
+
+/* =========================================
+   ZENORA - NUMERIC TYPOGRAPHY
+========================================= */
+
+.z-stat-card h2 {
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.04em;
+}
+
+
+/* =========================================
+   ZENORA - VINTAGE DESIGN SYSTEM
+========================================= */
+
+:root {
+    --z-paper: #F3EBDD;
+    --z-card: #FBF7EF;
+    --z-ink: #302B26;
+    --z-muted: #817563;
+
+    --z-terracotta: #B66B45;
+    --z-olive: #7D8062;
+    --z-dusty-blue: #798FA0;
+
+    --z-border: #786B59;
+    --z-shadow: #D8C9B2;
+}
+
+/* Main Background */
+body {
+    background-color: var(--z-paper);
+    color: var(--z-ink);
+}
+
+/* Dashboard Statistics Cards */
+.z-stat-card {
+    background-color: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+    color: var(--z-ink);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.z-stat-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--z-shadow);
+}
+
+/* Main Content Panels */
+.z-panel {
+    background-color: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+    color: var(--z-ink);
+}
+
+/* Card Headings */
+.z-stat-label,
+.z-panel-heading h2 {
+    color: var(--z-ink);
+}
+
+/* Supporting Text */
+.z-stat-meta,
+.z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Dashboard Date */
+.date-pill {
+    background-color: var(--z-card);
+    color: var(--z-ink);
+    border: 1px solid var(--z-border);
+    border-radius: 5px;
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+/* Statistic Icon Backgrounds */
+.icon-purple {
+    background-color: #EEE5DD;
+    color: var(--z-terracotta);
+}
+
+.icon-orange {
+    background-color: #F3E4D7;
+    color: var(--z-terracotta);
+}
+
+.icon-blue {
+    background-color: #E3E9E9;
+    color: var(--z-dusty-blue);
+}
+
+.icon-green {
+    background-color: #E8E9DC;
+    color: var(--z-olive);
+}
+
+/* Keep Numeric Typography */
+.z-stat-card h2 {
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--z-ink);
+}
+
+
+/* =========================================
+   ZENORA - VINTAGE HEADER & NAVBAR
+========================================= */
+
+.topbar,
+.nav-strip {
+    background: var(--z-card);
+    border-color: var(--z-shadow);
+}
+
+/* Brand */
+.brand-mark {
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    border-radius: 7px;
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.brand-copy strong {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--z-ink);
+}
+
+/* Notification Button */
+.icon-button {
+    color: var(--z-muted);
+    background: var(--z-card);
+    border-color: var(--z-shadow);
+    border-radius: 7px;
+}
+
+.icon-button:hover {
+    color: var(--z-terracotta);
+    background: var(--primary-light);
+}
+
+/* Navigation */
+.nav-link {
+    color: var(--z-muted);
+    border-radius: 6px;
+}
+
+.nav-link.is-active,
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--z-terracotta);
+    background: var(--primary-light);
+}
+
+.nav-link.is-active {
+    border: 1px solid #D6A98E;
+}
+
+
+/* =========================================
+   ZENORA - VINTAGE BUTTON SYSTEM
+========================================= */
+
+/* Primary Buttons */
+.academic-primary-btn,
+.timer-start-btn,
+.statistics-month-form button {
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    border: 1px solid #985638;
+    border-radius: 6px;
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.academic-primary-btn:hover,
+.timer-start-btn:hover:not(:disabled),
+.statistics-month-form button:hover {
+    color: var(--z-card);
+    background: #965638;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Secondary Buttons */
+.text-action,
+.task-update-btn,
+.timer-secondary-btn,
+.calendar-nav-button,
+.calendar-today-button,
+.focus-duration-controls button {
+    color: #586044;
+    background: #E8E9DC;
+    border-color: #C7C9AD;
+    border-radius: 6px;
+}
+
+/* Secondary Button Hover */
+.text-action:hover,
+.task-update-btn:hover,
+.timer-secondary-btn:hover:not(:disabled),
+.calendar-nav-button:hover,
+.calendar-today-button:hover,
+.focus-duration-controls button:hover:not(:disabled) {
+    color: #465038;
+    background: #DDE0CC;
+    border-color: #AEB496;
+}
+
+/* Form Focus */
+.academic-field input:focus,
+.academic-field select:focus,
+.finance-amount-input:focus-within,
+.finance-form textarea:focus {
+    border-color: var(--z-terracotta);
+    box-shadow: 0 0 0 3px rgba(182, 107, 69, 0.13);
+}
+
+
+/* =========================================
+   ZENORA - PERMANENT VINTAGE NAVBAR
+========================================= */
+
+.nav-strip {
+    background: var(--z-card);
+    border-color: var(--z-shadow);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Menu Item */
+.nav-link {
+    width: auto;
+    min-width: 105px;
+    height: 44px;
+    padding: 0 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    overflow: visible;
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    color: var(--z-muted);
+    background: transparent;
+
+    transition:
+        color 0.15s ease,
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+/* Icon */
+.nav-icon {
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+}
+
+.nav-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Label Always Visible */
+.nav-label {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Active Menu */
+.nav-link.is-active {
+    color: var(--z-terracotta);
+    background: var(--primary-light);
+    border-color: #D6A98E;
+    box-shadow: 2px 2px 0 var(--z-shadow);
+}
+
+/* Hover */
+.nav-link:hover,
+.nav-link:focus-visible {
+    width: auto;
+    color: var(--z-terracotta);
+    background: #F6EDE2;
+    outline: none;
+    transform: none;
+}
+
+/* Keep Active Style on Hover */
+.nav-link.is-active:hover {
+    color: var(--z-terracotta);
+    background: var(--primary-light);
+    border-color: #D6A98E;
+}
+
+/* Mobile Navbar */
+@media (max-width: 700px) {
+    .nav-strip {
+        overflow-x: auto;
+    }
+
+    .main-nav {
+        width: max-content;
+        min-width: 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 7px;
+    }
+
+    .nav-link {
+        min-width: auto;
+        height: 41px;
+        padding: 0 12px;
+    }
+
+    .nav-label {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   ZENORA - ACADEMIC VINTAGE UI
+========================================= */
+
+/* Academic Panel */
+.academic-page .z-panel {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Section Heading */
+.academic-page .z-panel-heading h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.academic-page .z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Form Labels */
+.academic-page .academic-field label {
+    color: var(--z-ink);
+    font-family: 'Lora', serif;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Input and Select */
+.academic-page .academic-field input,
+.academic-page .academic-field select {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #FFFCF6;
+    color: var(--z-ink);
+    font-family: 'Lora', serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.academic-page .academic-field input::placeholder {
+    color: #B2A38F;
+}
+
+/* Input Focus */
+.academic-page .academic-field input:focus,
+.academic-page .academic-field select:focus {
+    border-color: var(--z-terracotta);
+    box-shadow: 3px 3px 0 rgba(182, 107, 69, 0.13);
+}
+
+/* Color Picker */
+.academic-page .academic-field .color-input {
+    padding: 5px;
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #FFFCF6;
+}
+
+.academic-page .academic-field .color-input::-webkit-color-swatch {
+    border: 1px solid #C8B9A4;
+    border-radius: 3px;
+}
+
+/* Checkbox */
+.academic-page .academic-checkbox {
+    color: var(--z-muted);
+    font-family: 'Lora', serif;
+}
+
+.academic-page .academic-checkbox input {
+    accent-color: var(--z-terracotta);
+}
+
+/* Primary Button */
+.academic-page .academic-primary-btn {
+    min-height: 42px;
+    border: 1px solid #985638;
+    border-radius: 6px;
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    box-shadow: 3px 3px 0 var(--z-shadow);
+    font-family: 'Lora', serif;
+    transition: transform 0.2s, box-shadow 0.2s,
+                background 0.2s;
+}
+
+.academic-page .academic-primary-btn:hover {
+    background: #965638;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Semester Item */
+.academic-page .semester-item {
+    border-bottom: 1px solid #E4D8C7;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.academic-page .semester-item:hover,
+.academic-page .selected-semester {
+    background: #F3E8DA;
+}
+
+/* Semester Icon */
+.academic-page .semester-icon {
+    border: 1px solid #D6B89F;
+    border-radius: 6px;
+    color: var(--z-terracotta);
+    background: #F3E4D7;
+}
+
+/* Semester Text */
+.academic-page .semester-copy strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.academic-page .semester-copy small {
+    color: var(--z-muted);
+}
+
+/* Active Badge */
+.academic-page .active-badge {
+    border: 1px solid #C7C9AD;
+    border-radius: 4px;
+    color: #586044;
+    background: #E8E9DC;
+    font-family: 'Lora', serif;
+}
+
+/* Text Action */
+.academic-page .text-action {
+    border: 1px solid #C7C9AD;
+    border-radius: 5px;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.academic-page .text-action:hover {
+    color: #465038;
+    background: #DDE0CC;
+}
+
+/* Course List */
+.academic-page .course-item {
+    border-bottom: 1px solid #E4D8C7;
+}
+
+.academic-page .course-info strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+}
+
+.academic-page .course-info small {
+    color: var(--z-muted);
+}
+
+/* Alert */
+.academic-page .success-alert {
+    border-color: #C7C9AD;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.academic-page .error-alert {
+    border-color: #DDB9A7;
+    color: #985638;
+    background: #F8E9E0;
+}
+
+
+/* =========================================
+   ZENORA - FINANCE VINTAGE UI
+========================================= */
+
+/* Summary Cards */
+.finance-page .finance-summary-card {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.finance-page .finance-summary-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--z-shadow);
+}
+
+.finance-page .finance-summary-top > span:first-child {
+    color: var(--z-muted);
+}
+
+/* Summary Icons */
+.finance-page .finance-summary-icon {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #F3E4D7;
+    color: var(--z-terracotta);
+}
+
+.finance-page .finance-summary-card h2 {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.finance-page .finance-summary-card > p {
+    color: var(--z-muted);
+}
+
+/* Income and Expense Notes */
+.finance-page .finance-income-note {
+    color: #68734F !important;
+}
+
+.finance-page .finance-expense-note {
+    color: var(--z-terracotta) !important;
+}
+
+/* Main Panels */
+.finance-page .z-panel {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Panel Heading */
+.finance-page .z-panel-heading h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.finance-page .z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Form Mark */
+.finance-page .finance-form-mark {
+    color: var(--z-terracotta);
+    background: #F3E4D7;
+    border: 1px solid #D6B89F;
+    border-radius: 6px;
+}
+
+/* Form Inputs */
+.finance-page .academic-field label {
+    color: var(--z-ink);
+}
+
+.finance-page .academic-field input,
+.finance-page .academic-field select,
+.finance-page .finance-form textarea {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    color: var(--z-ink);
+    background: #FFFCF6;
+    font-family: 'Lora', serif;
+}
+
+.finance-page .academic-field input::placeholder,
+.finance-page .finance-form textarea::placeholder {
+    color: #B2A38F;
+}
+
+/* Input Focus */
+.finance-page .academic-field input:focus,
+.finance-page .academic-field select:focus,
+.finance-page .finance-form textarea:focus,
+.finance-page .finance-amount-input:focus-within {
+    border-color: var(--z-terracotta);
+    box-shadow: 3px 3px 0 rgba(182, 107, 69, 0.13);
+}
+
+/* Income and Expense Selector */
+.finance-page .finance-type-content {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    color: var(--z-muted);
+    background: #FFFCF6;
+}
+
+.finance-page .finance-type-option input:checked + .income-option {
+    border-color: #AEB496;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.finance-page .finance-type-option input:checked + .expense-option {
+    border-color: #D6A98E;
+    color: #985638;
+    background: #F3E4D7;
+}
+
+.finance-page .finance-type-option input:focus-visible + .finance-type-content {
+    outline-color: var(--z-terracotta);
+}
+
+/* Amount Input */
+.finance-page .finance-amount-input {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #FFFCF6;
+}
+
+.finance-page .finance-amount-input > span {
+    color: var(--z-muted);
+}
+
+.finance-page .finance-amount-input input {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Transaction History */
+.finance-page .finance-transaction-item {
+    border-color: #E4D8C7;
+}
+
+.finance-page .finance-transaction-icon {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #F3E9DC;
+    color: var(--z-olive);
+}
+
+.finance-page .finance-transaction-detail strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+}
+
+.finance-page .finance-transaction-detail span {
+    color: var(--z-muted);
+}
+
+.finance-page .finance-transaction-amount {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.finance-page .amount-income {
+    color: #68734F;
+}
+
+.finance-page .amount-expense {
+    color: var(--z-terracotta);
+}
+
+/* Empty State */
+.finance-page .finance-empty {
+    color: var(--z-muted);
+}
+
+/* FIX - FINANCE AMOUNT DOUBLE BORDER */
+
+.finance-page .finance-amount-input input {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+}
+
+/* Focus hanya pada border luar */
+.finance-page .finance-amount-input input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   ZENORA - TASKS VINTAGE UI
+========================================= */
+
+/* Summary Cards */
+.tasks-page .task-summary-card {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tasks-page .task-summary-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--z-shadow);
+}
+
+.tasks-page .task-summary-top > span:first-child {
+    color: var(--z-muted);
+}
+
+.tasks-page .task-summary-card h2 {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.tasks-page .task-summary-card p {
+    color: var(--z-muted);
+}
+
+/* Summary Icons */
+.tasks-page .task-summary-icon {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    color: var(--z-terracotta);
+    background: #F3E4D7;
+}
+
+/* Main Panels */
+.tasks-page .z-panel {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Panel Heading */
+.tasks-page .z-panel-heading h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tasks-page .z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Form Icon */
+.tasks-page .task-form-mark {
+    color: var(--z-terracotta);
+    background: #F3E4D7;
+    border: 1px solid #D6B89F;
+    border-radius: 6px;
+}
+
+/* Form Labels and Inputs */
+.tasks-page .academic-field label {
+    color: var(--z-ink);
+}
+
+.tasks-page .academic-field input,
+.tasks-page .academic-field select,
+.tasks-page .academic-field textarea {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    color: var(--z-ink);
+    background: #FFFCF6;
+    font-family: 'Lora', serif;
+}
+
+.tasks-page .academic-field input::placeholder,
+.tasks-page .academic-field textarea::placeholder {
+    color: #B2A38F;
+}
+
+.tasks-page .academic-field input:focus,
+.tasks-page .academic-field select:focus,
+.tasks-page .academic-field textarea:focus {
+    border-color: var(--z-terracotta);
+    box-shadow: 3px 3px 0 rgba(182, 107, 69, 0.13);
+}
+
+/* Task Form Hint */
+.tasks-page .task-field-hint {
+    color: var(--z-muted);
+}
+
+/* Primary Button */
+.tasks-page .academic-primary-btn {
+    border: 1px solid #985638;
+    border-radius: 6px;
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.tasks-page .academic-primary-btn:hover {
+    background: #965638;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Task Total Badge */
+.tasks-page .task-total-badge {
+    border: 1px solid #D6B89F;
+    border-radius: 5px;
+    color: #985638;
+    background: #F3E4D7;
+    font-family: 'Lora', serif;
+}
+
+/* Status Filters */
+.tasks-page .task-filter-list {
+    border-color: #E4D8C7;
+}
+
+.tasks-page .task-filter-link {
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--z-muted);
+}
+
+.tasks-page .task-filter-link:hover {
+    color: var(--z-terracotta);
+    background: #F6EDE2;
+}
+
+.tasks-page .task-filter-link.filter-active {
+    border-color: #D6B89F;
+    color: var(--z-terracotta);
+    background: #F3E4D7;
+}
+
+/* Individual Task */
+.tasks-page .task-item {
+    border-color: #E4D8C7;
+}
+
+.tasks-page .task-item-heading h3 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tasks-page .task-course-name {
+    color: var(--z-olive);
+}
+
+.tasks-page .task-description {
+    color: var(--z-muted);
+}
+
+/* Priority Badges */
+.tasks-page .priority-badge {
+    border-radius: 4px;
+    font-family: 'Lora', serif;
+}
+
+.tasks-page .priority-low {
+    border: 1px solid #C7C9AD;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.tasks-page .priority-normal {
+    border: 1px solid #C1CFD0;
+    color: #586F72;
+    background: #E3E9E9;
+}
+
+.tasks-page .priority-high {
+    border: 1px solid #D6B89F;
+    color: #985638;
+    background: #F3E4D7;
+}
+
+/* Deadline */
+.tasks-page .task-deadline,
+.tasks-page .task-no-deadline {
+    color: var(--z-muted);
+}
+
+.tasks-page .deadline-overdue {
+    color: #A64F42;
+}
+
+/* Status Badges */
+.tasks-page .task-status-badge {
+    border-radius: 4px;
+}
+
+.tasks-page .status-todo {
+    border: 1px solid #C1CFD0;
+    color: #586F72;
+    background: #E3E9E9;
+}
+
+.tasks-page .status-in_progress {
+    border: 1px solid #D6B89F;
+    color: #985638;
+    background: #F3E4D7;
+}
+
+.tasks-page .status-completed {
+    border: 1px solid #C7C9AD;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.tasks-page .task-is-completed .task-item-heading h3 {
+    color: #A39A8B;
+}
+
+/* Status Dropdown */
+.tasks-page .task-status-form select {
+    border: 1px solid #D8C9B2;
+    border-radius: 5px;
+    color: var(--z-ink);
+    background: #FFFCF6;
+    font-family: 'Lora', serif;
+}
+
+.tasks-page .task-status-form select:focus {
+    border-color: var(--z-terracotta);
+    outline: none;
+}
+
+/* Update Status Button */
+.tasks-page .task-update-btn {
+    border: 1px solid #C7C9AD;
+    border-radius: 5px;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.tasks-page .task-update-btn:hover {
+    color: #465038;
+    background: #DDE0CC;
+}
+
+/* Empty State */
+.tasks-page .task-empty {
+    color: var(--z-muted);
+}
+
+/* Completed Task Form / Disabled Controls */
+.tasks-page button:disabled,
+.tasks-page select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   ZENORA - STUDY PLANNER VINTAGE UI
+========================================= */
+
+/* Main Panels */
+.study-planner-page .z-panel {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Panel Headings */
+.study-planner-page .z-panel-heading h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.study-planner-page .z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Study Summary Cards */
+.study-planner-page .z-stat-card {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.study-planner-page .z-stat-label {
+    color: var(--z-muted);
+}
+
+.study-planner-page .z-stat-card h2 {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.study-planner-page .z-stat-meta {
+    color: var(--z-muted);
+}
+
+/* Timer Indicator */
+.study-planner-page .pomodoro-indicator {
+    color: #68734F;
+}
+
+.study-planner-page .pomodoro-indicator span {
+    background: var(--z-olive);
+}
+
+/* Timer Modes */
+.study-planner-page .pomodoro-modes {
+    padding: 5px;
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #F0E6D7;
+}
+
+.study-planner-page .pomodoro-mode {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--z-muted);
+    font-family: 'Lora', serif;
+    transition: background 0.2s, color 0.2s;
+}
+
+.study-planner-page .pomodoro-mode:hover {
+    color: var(--z-terracotta);
+}
+
+.study-planner-page .pomodoro-mode.active-mode {
+    border-color: #D6B89F;
+    color: var(--z-terracotta);
+    background: var(--z-card);
+    box-shadow: 2px 2px 0 var(--z-shadow);
+}
+
+/* Timer Display */
+.study-planner-page .pomodoro-display {
+    color: var(--z-ink);
+}
+
+.study-planner-page .pomodoro-label {
+    color: var(--z-terracotta);
+    font-family: 'Lora', serif;
+    letter-spacing: 2px;
+}
+
+.study-planner-page .pomodoro-display strong {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -2px;
+}
+
+.study-planner-page .pomodoro-display p {
+    color: var(--z-muted);
+}
+
+/* Timer Progress */
+.study-planner-page .timer-progress-track {
+    border: 1px solid #D8C9B2;
+    border-radius: 3px;
+    background: #E8DECE;
+}
+
+.study-planner-page .timer-progress-fill {
+    border-radius: 2px;
+    background: var(--z-terracotta);
+}
+
+/* Focus Duration Setting */
+.study-planner-page .focus-duration-setting {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #F3EBDD;
+}
+
+.study-planner-page .focus-duration-info strong {
+    color: var(--z-ink);
+    font-family: 'Lora', serif;
+}
+
+.study-planner-page .focus-duration-info small {
+    color: var(--z-muted);
+}
+
+.study-planner-page .focus-duration-controls button {
+    border: 1px solid #C7C9AD;
+    border-radius: 4px;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.study-planner-page .focus-duration-controls button:hover:not(:disabled) {
+    background: #DDE0CC;
+}
+
+.study-planner-page .focus-duration-controls input {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Course Selection */
+.study-planner-page .academic-field label {
+    color: var(--z-ink);
+}
+
+.study-planner-page .academic-field input,
+.study-planner-page .academic-field select,
+.study-planner-page .academic-field textarea {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    color: var(--z-ink);
+    background: #FFFCF6;
+    font-family: 'Lora', serif;
+}
+
+.study-planner-page .academic-field input::placeholder,
+.study-planner-page .academic-field textarea::placeholder {
+    color: #B2A38F;
+}
+
+.study-planner-page .academic-field input:focus,
+.study-planner-page .academic-field select:focus,
+.study-planner-page .academic-field textarea:focus {
+    border-color: var(--z-terracotta);
+    box-shadow: 3px 3px 0 rgba(182, 107, 69, 0.13);
+}
+
+/* Timer Controls */
+.study-planner-page .timer-start-btn {
+    border: 1px solid #985638;
+    border-radius: 5px;
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.study-planner-page .timer-start-btn:hover:not(:disabled) {
+    background: #965638;
+}
+
+.study-planner-page .timer-secondary-btn {
+    border: 1px solid #C7C9AD;
+    border-radius: 5px;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.study-planner-page .timer-secondary-btn:hover:not(:disabled) {
+    color: #465038;
+    background: #DDE0CC;
+}
+
+/* Completed Session Form */
+.study-planner-page .completed-session-form {
+    border: 1px solid #C7C9AD;
+    border-radius: 6px;
+    background: #F0F0E5;
+}
+
+.study-planner-page .completed-session-form .academic-field label {
+    color: #586044;
+}
+
+/* Save Buttons */
+.study-planner-page .academic-primary-btn {
+    border: 1px solid #985638;
+    border-radius: 6px;
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.study-planner-page .academic-primary-btn:hover {
+    background: #965638;
+    transform: translate(-1px, -1px);
+}
+
+/* Weekly Goals */
+.study-planner-page .study-goal-list {
+    border-color: #D8C9B2;
+}
+
+.study-planner-page .study-goal-heading h3 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+}
+
+.study-planner-page .study-goal-heading span {
+    color: var(--z-muted);
+}
+
+.study-planner-page .study-goal-subject strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+}
+
+.study-planner-page .study-goal-percentage {
+    color: var(--z-terracotta);
+    font-family: 'Bitter', serif;
+}
+
+.study-planner-page .progress-track {
+    border: 1px solid #D8C9B2;
+    border-radius: 3px;
+    background: #E8DECE;
+}
+
+.study-planner-page .progress-fill {
+    border-radius: 2px;
+}
+
+.study-planner-page .study-goal-meta {
+    color: var(--z-muted);
+}
+
+/* Recent Study Sessions */
+.study-planner-page .study-session-item {
+    border-color: #E4D8C7;
+}
+
+.study-planner-page .study-session-icon {
+    border: 1px solid #C7C9AD;
+    border-radius: 6px;
+    color: var(--z-olive);
+    background: #E8E9DC;
+}
+
+.study-planner-page .study-session-detail strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+}
+
+.study-planner-page .study-session-detail span,
+.study-planner-page .study-session-detail small {
+    color: var(--z-muted);
+}
+
+.study-planner-page .study-session-duration {
+    color: var(--z-terracotta);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Empty State */
+.study-planner-page .academic-empty h3 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+}
+
+.study-planner-page .academic-empty p {
+    color: var(--z-muted);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .study-planner-page .pomodoro-modes {
+        gap: 4px;
+    }
+
+    .study-planner-page .pomodoro-mode {
+        padding: 6px 5px;
+        font-size: 9px;
+    }
+
+    .study-planner-page .pomodoro-display strong {
+        font-size: 48px;
+    }
+
+    .study-planner-page .pomodoro-controls {
+        gap: 7px;
+    }
+}
+
+
+/* =========================================
+   ZENORA - CALENDAR VINTAGE UI
+========================================= */
+
+/* Main Calendar Panels */
+.calendar-page .z-panel {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Month Heading */
+.calendar-page .calendar-month-header h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.calendar-page .calendar-month-header p {
+    color: var(--z-muted);
+}
+
+/* Month Navigation */
+.calendar-page .calendar-nav-button,
+.calendar-page .calendar-today-button {
+    border: 1px solid #D8C9B2;
+    border-radius: 5px;
+    color: var(--z-muted);
+    background: #FFFCF6;
+}
+
+.calendar-page .calendar-today-button {
+    color: var(--z-terracotta);
+}
+
+.calendar-page .calendar-nav-button:hover,
+.calendar-page .calendar-today-button:hover {
+    border-color: #D6A98E;
+    color: var(--z-terracotta);
+    background: #F3E4D7;
+}
+
+/* Calendar Legend */
+.calendar-page .calendar-legend {
+    border-color: #E4D8C7;
+}
+
+.calendar-page .calendar-legend > span {
+    color: var(--z-muted);
+}
+
+.calendar-page .legend-class {
+    background: var(--z-olive);
+}
+
+.calendar-page .legend-task {
+    background: var(--z-terracotta);
+}
+
+.calendar-page .legend-personal {
+    background: var(--z-dusty-blue);
+}
+
+/* Calendar Grid */
+.calendar-page .calendar-weekday {
+    color: var(--z-muted);
+    font-family: 'Lora', serif;
+}
+
+/* Individual Calendar Day */
+.calendar-page .calendar-day {
+    border: 1px solid #E2D5C3;
+    border-radius: 5px;
+    color: var(--z-ink);
+    background: #FFFCF6;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.calendar-page .calendar-day:hover {
+    border-color: var(--z-terracotta);
+    background: #F8F0E5;
+}
+
+.calendar-page .calendar-day-number {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Today */
+.calendar-page .calendar-day.today .calendar-day-number {
+    color: #FFFCF6;
+    background: var(--z-olive);
+    border-radius: 4px;
+}
+
+/* Selected Date */
+.calendar-page .calendar-day.selected-day {
+    border: 2px solid var(--z-terracotta);
+    background: #F3E4D7;
+}
+
+.calendar-page .calendar-day.selected-day .calendar-day-number {
+    color: #FFFCF6;
+    background: var(--z-terracotta);
+    border-radius: 4px;
+}
+
+/* Outside Current Month */
+.calendar-page .calendar-day.outside-month {
+    background: #F0E8DC;
+    opacity: 0.65;
+}
+
+.calendar-page .calendar-day.outside-month .calendar-day-number {
+    color: #A99B89;
+}
+
+/* Event Chips */
+.calendar-page .calendar-event-chip {
+    border-radius: 2px;
+    color: var(--z-ink);
+    background: #F0E6D7;
+    font-family: 'Lora', serif;
+}
+
+.calendar-page .calendar-more-events {
+    color: var(--z-terracotta);
+}
+
+/* Agenda Panel */
+.calendar-page .calendar-agenda-panel .z-panel-heading h2,
+.calendar-page .calendar-form-panel .z-panel-heading h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.calendar-page .z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Agenda Items */
+.calendar-page .calendar-agenda-item {
+    border-color: #E4D8C7;
+}
+
+.calendar-page .agenda-title-row strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.calendar-page .agenda-content > p,
+.calendar-page .agenda-content > small {
+    color: var(--z-muted);
+}
+
+/* Agenda Type Badges */
+.calendar-page .agenda-type {
+    border-radius: 4px;
+    font-family: 'Lora', serif;
+}
+
+.calendar-page .agenda-course {
+    border: 1px solid #C7C9AD;
+    color: #586044;
+    background: #E8E9DC;
+}
+
+.calendar-page .agenda-task {
+    border: 1px solid #D6B89F;
+    color: #985638;
+    background: #F3E4D7;
+}
+
+.calendar-page .agenda-personal {
+    border: 1px solid #C1CFD0;
+    color: #586F72;
+    background: #E3E9E9;
+}
+
+/* Delete Event Button */
+.calendar-page .agenda-delete-form button {
+    border: 1px solid #DDB9A7;
+    border-radius: 4px;
+    color: #985638;
+    background: #F8E9E0;
+}
+
+.calendar-page .agenda-delete-form button:hover {
+    background: #F1DCD0;
+}
+
+/* Event Form */
+.calendar-page .calendar-form .academic-field label {
+    color: var(--z-ink);
+}
+
+.calendar-page .calendar-form .academic-field input,
+.calendar-page .calendar-form .academic-field select,
+.calendar-page .calendar-form .academic-form-row input,
+.calendar-page .calendar-form textarea {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    color: var(--z-ink);
+    background: #FFFCF6;
+    font-family: 'Lora', serif;
+}
+
+.calendar-page .calendar-form input::placeholder,
+.calendar-page .calendar-form textarea::placeholder {
+    color: #B2A38F;
+}
+
+/* Event Form Focus */
+.calendar-page .calendar-form input:focus,
+.calendar-page .calendar-form select:focus,
+.calendar-page .calendar-form textarea:focus {
+    border-color: var(--z-terracotta);
+    outline: none;
+    box-shadow: 3px 3px 0 rgba(182, 107, 69, 0.13);
+}
+
+/* Event Color Picker */
+.calendar-page .calendar-form .color-input {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #FFFCF6;
+}
+
+/* Save Event Button */
+.calendar-page .calendar-form .academic-primary-btn {
+    border: 1px solid #985638;
+    border-radius: 6px;
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    box-shadow: 3px 3px 0 var(--z-shadow);
+}
+
+.calendar-page .calendar-form .academic-primary-btn:hover {
+    background: #965638;
+    transform: translate(-1px, -1px);
+}
+
+/* Responsive Calendar */
+@media (max-width: 700px) {
+    .calendar-page .calendar-main-panel {
+        padding: 12px;
+    }
+
+    .calendar-page .calendar-day {
+        border-radius: 3px;
+    }
+
+    .calendar-page .calendar-day-number {
+        font-size: 9px;
+    }
+
+    .calendar-page .calendar-event-chip {
+        font-size: 7px;
+        padding: 3px 2px;
+    }
+
+    .calendar-page .calendar-month-header h2 {
+        font-size: 19px;
+    }
+}
+
+
+/* =========================================
+   ZENORA - STATISTICS VINTAGE UI
+========================================= */
+
+/* Main Panels */
+.statistics-page .z-panel {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 4px 4px 0 var(--z-shadow);
+}
+
+/* Month Selector */
+.statistics-page .statistics-month-form {
+    border: 1px solid var(--z-border);
+    border-radius: 6px;
+    background: var(--z-card);
+    box-shadow: 2px 2px 0 var(--z-shadow);
+}
+
+.statistics-page .statistics-month-form input {
+    color: var(--z-ink);
+    font-family: 'Lora', serif;
+}
+
+.statistics-page .statistics-month-form button {
+    border: 1px solid #985638;
+    border-radius: 4px;
+    color: var(--z-card);
+    background: var(--z-terracotta);
+    box-shadow: 2px 2px 0 var(--z-shadow);
+}
+
+.statistics-page .statistics-month-form button:hover {
+    background: #965638;
+}
+
+/* Panel Headings */
+.statistics-page .z-panel-heading h2 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.statistics-page .z-panel-heading p {
+    color: var(--z-muted);
+}
+
+/* Summary Cards */
+.statistics-page .statistics-summary-card {
+    background: var(--z-card);
+    border: 1px solid var(--z-border);
+    border-radius: 7px;
+    box-shadow: 3px 3px 0 var(--z-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.statistics-page .statistics-summary-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--z-shadow);
+}
+
+.statistics-page .statistics-card-top > span:first-child {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-summary-card h2 {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+.statistics-page .statistics-summary-card > p {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-negative {
+    color: #A64F42;
+}
+
+/* Finance Breakdown */
+.statistics-page .statistics-finance-box {
+    border: 1px solid #D8C9B2;
+    border-radius: 6px;
+    background: #F3EBDD;
+}
+
+.statistics-page .statistics-finance-box > span {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-finance-box > strong {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.statistics-page .statistics-income {
+    color: #68734F;
+}
+
+.statistics-page .statistics-expense {
+    color: var(--z-terracotta);
+}
+
+/* Mini Progress Bars */
+.statistics-page .statistics-mini-track {
+    border: 1px solid #D8C9B2;
+    border-radius: 3px;
+    background: #E8DECE;
+}
+
+.statistics-page .finance-income-fill {
+    background: var(--z-olive);
+}
+
+.statistics-page .finance-expense-fill {
+    background: var(--z-terracotta);
+}
+
+/* Category Breakdown */
+.statistics-page .statistics-category-section {
+    border-color: #E4D8C7;
+}
+
+.statistics-page .statistics-subheading h3 {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+}
+
+.statistics-page .statistics-subheading > span {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-category-heading > strong,
+.statistics-page .statistics-category-heading > span {
+    color: var(--z-muted);
+}
+
+/* Weekly Study Chart */
+.statistics-page .statistics-bar {
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(
+        180deg,
+        #C98B68,
+        var(--z-terracotta)
+    );
+}
+
+.statistics-page .statistics-bar-value {
+    color: var(--z-muted);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.statistics-page .statistics-chart-label {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-chart-footer {
+    border-color: #E4D8C7;
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-chart-footer strong {
+    color: var(--z-terracotta);
+    font-family: 'Bitter', serif;
+}
+
+/* Task Overview */
+.statistics-page .statistics-task-total strong {
+    color: var(--z-ink);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.statistics-page .statistics-task-total span {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-task-label {
+    color: var(--z-muted);
+}
+
+.statistics-page .task-todo-fill {
+    background: var(--z-dusty-blue);
+}
+
+.statistics-page .task-progress-fill {
+    background: var(--z-terracotta);
+}
+
+.statistics-page .task-completed-fill {
+    background: var(--z-olive);
+}
+
+.statistics-page .statistics-overdue,
+.statistics-page .statistics-created {
+    border-color: #E4D8C7;
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-overdue strong {
+    color: #A64F42;
+}
+
+.statistics-page .statistics-created strong {
+    color: var(--z-ink);
+}
+
+/* Course Study Statistics */
+.statistics-page .statistics-course-name {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-course-track {
+    border: 1px solid #D8C9B2;
+    border-radius: 3px;
+    background: #E8DECE;
+}
+
+.statistics-page .statistics-course-fill {
+    border-radius: 2px;
+}
+
+/* Bottom Activity Cards */
+.statistics-page .statistics-activity-icon {
+    border: 1px solid #C7C9AD;
+    border-radius: 6px;
+    color: var(--z-olive);
+    background: #E8E9DC;
+}
+
+.statistics-page .statistics-calendar-count strong {
+    color: var(--z-terracotta);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+.statistics-page .statistics-calendar-count span {
+    color: var(--z-muted);
+}
+
+/* Recent Study Sessions */
+.statistics-page .statistics-recent-session {
+    border-color: #E4D8C7;
+}
+
+.statistics-page .statistics-recent-session strong {
+    color: var(--z-ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+}
+
+.statistics-page .statistics-recent-session small {
+    color: var(--z-muted);
+}
+
+.statistics-page .statistics-recent-session > span {
+    color: var(--z-terracotta);
+    font-family: 'Bitter', serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .statistics-page .statistics-summary-card {
+        border-radius: 6px;
+    }
+
+    .statistics-page .statistics-finance-box {
+        padding: 13px;
+    }
+
+    .statistics-page .statistics-bar {
+        width: min(65%, 28px);
+    }
+}
+
+/* Delete Button - Terracotta */
+.delete-action {
+    color: #B66B45 !important;
+    border: 1px solid rgba(182, 107, 69, 0.35) !important;
+    background-color: rgba(182, 107, 69, 0.08) !important;
+    border-radius: 6px;
+}
+
+.delete-action:hover {
+    color: #FBF7EF !important;
+    background-color: #B66B45 !important;
+    border-color: #B66B45 !important;
+}
+
+/* Active Badge - Olive */
+.active-badge {
+    color: #FBF7EF !important;
+    background-color: #7D8062 !important;
+    border: 1px solid #7D8062 !important;
+    border-radius: 6px;
 }

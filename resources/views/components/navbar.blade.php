@@ -2,7 +2,7 @@
     <div class="main-nav">
         <!-- Dashboard -->
         <a href="{{ route('dashboard') }}"
-            class="nav-link is-active"
+            class="nav-link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}"
             aria-label="Dashboard" title="Dashboard">
 
             <span class="nav-icon">
@@ -18,7 +18,8 @@
         </a>
         <!-- Academic -->
         <a href="{{ route('academic.index') }}"
-            class="nav-link" aria-label="Academic" title="Academic">
+            class="nav-link {{ request()->routeIs('academic.*') ? 'is-active' : '' }}" 
+            aria-label="Academic" title="Academic">
             <span class="nav-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -31,7 +32,7 @@
 
         <!-- Tasks -->
         <a href="{{ route('tasks.index') }}"
-            class="nav-link" {{ request()->routeIs('tasks.*') ? 'is-active' : '' }} 
+            class="nav-link {{ request()->routeIs('tasks.*') ? 'is-active' : '' }}" 
             aria-label="Tasks" title="Tasks">
             <span class="nav-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -46,7 +47,7 @@
 
         <!-- Study Planner -->
         <a href="{{ route('study-planner.index') }}"
-            class="nav-link" {{ request()->routeIs('study-planner.*') ? 'is-active' : '' }}
+            class="nav-link {{ request()->routeIs('study-planner.*') ? 'is-active' : '' }}"
             aria-label="Study Planner" title="Study Planner">
 
             <span class="nav-icon">
@@ -62,7 +63,8 @@
 
         <!-- Finance -->
         <a href="{{ route('finance.index') }}"
-            class="nav-link" {{ request()->routeIs('finance.*') ? 'is-active' : '' }}aria-label="Finance" title="Finance">
+            class="nav-link {{ request()->routeIs('finance.*') ? 'is-active' : '' }}"
+            aria-label="Finance" title="Finance">
 
             <span class="nav-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -77,7 +79,7 @@
 
         <!-- Calendar -->
         <a href="{{ route('calendar.index') }}#calendar"
-            class="nav-link" {{ request()->routeIs('calendar.*') ? 'is-active' : '' }}
+            class="nav-link {{ request()->routeIs('calendar.*') ? 'is-active' : '' }}"
             aria-label="Calendar" title="Calendar">
 
             <span class="nav-icon">
@@ -93,7 +95,7 @@
 
         <!-- Statistics -->
         <a href="{{ route('statistics.index') }}"
-            class="nav-link" {{ request()->routeIs('statistics.*') ? 'is-active' : '' }}
+            class="nav-link {{ request()->routeIs('statistics.*') ? 'is-active' : '' }}"
             aria-label="Statistics" title="Statistics">
 
             <span class="nav-icon">
