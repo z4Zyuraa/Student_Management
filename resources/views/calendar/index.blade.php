@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Calendar')
+@section('title', __('Calendar'))
 
 @section('content')
 
@@ -10,13 +10,13 @@
     <!-- Heading -->
     <section class="dashboard-intro">
         <div>
-            <span class="eyebrow">SCHEDULE MANAGEMENT</span>
-            <h1>My Calendar <span>✦</span></h1>
-            <p>Keep track of your classes, deadlines, and personal events.</p>
+            <span class="eyebrow">{{ __('SCHEDULE MANAGEMENT') }}</span>
+            <h1>{{ __('My Calendar') }} <span>✦</span></h1>
+            <p>{{ __('Keep track of your classes, deadlines, and personal events.') }}</p>
         </div>
 
         <a href="#event-form" class="academic-primary-btn">
-            + Add Event
+            {{ __('+ Add Event') }}
         </a>
     </section>
 
@@ -30,7 +30,7 @@
 
     @if ($errors->any())
         <div class="academic-alert error-alert">
-            <strong>Please check your input:</strong>
+            <strong>{{ __('Please check your input:') }}</strong>
 
             <ul>
                 @foreach ($errors->all() as $error)
@@ -50,10 +50,10 @@
             <div class="calendar-month-header">
 
                 <div>
-                    <h2>{{ $currentDate->format('F Y') }}</h2>
+                    <h2>{{ $currentDate->translatedFormat('F Y') }}</h2>
 
                     <p>
-                        {{ $activeSemester?->name ?? 'No active semester' }}
+                        {{ $activeSemester?->name ?? __('No active semester') }}
                     </p>
                 </div>
 
@@ -62,20 +62,20 @@
                     <a
                         href="{{ route('calendar.index', ['month' => $currentDate->copy()->subMonth()->format('Y-m')]) }}"
                         class="calendar-nav-button"
-                        aria-label="Previous month">
+                        aria-label="{{ __('Previous month') }}">
                         &#8249;
                     </a>
 
                     <a
                         href="{{ route('calendar.index', ['month' => now()->format('Y-m'), 'date' => now()->toDateString()]) }}"
                         class="calendar-today-button">
-                        Today
+                        {{ __('Today') }}
                     </a>
 
                     <a
                         href="{{ route('calendar.index', ['month' => $currentDate->copy()->addMonth()->format('Y-m')]) }}"
                         class="calendar-nav-button"
-                        aria-label="Next month">
+                        aria-label="{{ __('Next month') }}">
                         &#8250;
                     </a>
 
@@ -89,17 +89,17 @@
 
                 <span>
                     <i class="legend-dot legend-class"></i>
-                    Classes
+                    {{ __('Classes') }}
                 </span>
 
                 <span>
                     <i class="legend-dot legend-task"></i>
-                    Deadlines
+                    {{ __('Deadlines') }}
                 </span>
 
                 <span>
                     <i class="legend-dot legend-personal"></i>
-                    Personal Events
+                    {{ __('Personal Events') }}
                 </span>
 
             </div>
@@ -208,8 +208,8 @@
 
                 <div class="z-panel-heading">
                     <div>
-                        <h2>{{ $selectedDate->format('d F Y') }}</h2>
-                        <p>Daily agenda and activities</p>
+                        <h2>{{ $selectedDate->translatedFormat('d F Y') }}</h2>
+                        <p>{{ __('Daily agenda and activities') }}</p>
                     </div>
                 </div>
 
@@ -266,7 +266,9 @@
 
                                     @if ($event['source'] === 'personal')
 
-                                        <form
+                                        <div class="agenda-item-actions">
+                                            <a href="{{ route('calendar.index', ['month' => $selectedDate->format('Y-m'), 'date' => $selectedDate->toDateString(), 'edit_event' => $event['id']]) }}#event-form" class="text-action">{{ __('Edit') }}</a>
+                                            <form
                                             action="{{ route('calendar.events.destroy', $event['id']) }}"
                                             method="POST"
                                             class="agenda-delete-form">
@@ -277,10 +279,11 @@
                                             <button
                                                 type="submit"
                                                 onclick="return confirm('Delete this event?')">
-                                                Delete
+                                                {{ __('Delete') }}
                                             </button>
 
-                                        </form>
+                                            </form>
+                                        </div>
 
                                     @endif
 
@@ -297,10 +300,10 @@
                     <div class="academic-empty compact-empty">
                         <span class="empty-symbol">📅</span>
 
-                        <h3>No events today</h3>
+                        <h3>{{ __('No events today') }}</h3>
 
                         <p>
-                            There are no scheduled activities on this date.
+                            {{ __('There are no scheduled activities on this date.') }}
                         </p>
                     </div>
 
@@ -315,8 +318,8 @@
 
                 <div class="z-panel-heading">
                     <div>
-                        <h2>Add New Event</h2>
-                        <p>Create a personal agenda.</p>
+                        <h2>{{ $editingEvent ? __('Edit Event') : __('Add New Event') }}</h2>
+                        <p>{{ $editingEvent ? __('Update your personal agenda.') : __('Create a personal agenda.') }}</p>
                     </div>
 
                     <span class="task-form-mark">
@@ -328,64 +331,67 @@
 
 
                 <form
-                    action="{{ route('calendar.events.store') }}"
+                    action="{{ $editingEvent ? route('calendar.events.update', $editingEvent) : route('calendar.events.store') }}"
                     method="POST"
                     class="calendar-form">
 
                     @csrf
+                    @if ($editingEvent)
+                        @method('PATCH')
+                    @endif
 
                     <div class="academic-field">
-                        <label for="event-title">Event Title</label>
+                        <label for="event-title">{{ __('Event Title') }}</label>
 
                         <input
                             type="text"
                             id="event-title"
                             name="title"
-                            value="{{ old('title') }}"
-                            placeholder="Example: Organization Meeting"
+                            value="{{ old('title', $editingEvent?->title) }}"
+                            placeholder="{{ __('Example: Organization Meeting') }}"
                             required>
                     </div>
 
 
                     <div class="academic-field">
-                        <label for="event-description">Description</label>
+                        <label for="event-description">{{ __('Description') }}</label>
 
                         <textarea
                             id="event-description"
                             name="description"
                             rows="2"
-                            placeholder="Add event details...">{{ old('description') }}</textarea>
+                            placeholder="{{ __('Add event details...') }}">{{ old('description', $editingEvent?->description) }}</textarea>
                     </div>
 
 
                     <div class="academic-field">
-                        <label for="event-date">Event Date</label>
+                        <label for="event-date">{{ __('Event Date') }}</label>
 
                         <input
                             type="date"
                             id="event-date"
                             name="event_date"
-                            value="{{ old('event_date', $selectedDate->format('Y-m-d')) }}"
+                            value="{{ old('event_date', $editingEvent?->event_date?->format('Y-m-d') ?? $selectedDate->format('Y-m-d')) }}"
                             required>
                     </div>
 
 
                     <div class="academic-field">
-                        <label>Event Time</label>
+                        <label>{{ __('Event Time') }}</label>
 
                         <div class="academic-form-row">
 
                             <input
                                 type="time"
                                 name="start_time"
-                                value="{{ old('start_time') }}"
-                                aria-label="Start time">
+                                value="{{ old('start_time', $editingEvent?->start_time ? substr($editingEvent->start_time, 0, 5) : '') }}"
+                                aria-label="{{ __('Start time') }}">
 
                             <input
                                 type="time"
                                 name="end_time"
-                                value="{{ old('end_time') }}"
-                                aria-label="End time">
+                                value="{{ old('end_time', $editingEvent?->end_time ? substr($editingEvent->end_time, 0, 5) : '') }}"
+                                aria-label="{{ __('End time') }}">
 
                         </div>
                     </div>
@@ -396,14 +402,14 @@
                             type="checkbox"
                             name="is_all_day"
                             value="1"
-                            @checked(old('is_all_day'))>
+                            @checked(old('is_all_day', $editingEvent?->is_all_day ?? false))>
 
-                        <span>All-day event</span>
+                        <span>{{ __('All-day event') }}</span>
                     </label>
 
 
                     <div class="academic-field">
-                        <label for="event-type">Event Category</label>
+                        <label for="event-type">{{ __('Event Category') }}</label>
 
                         <select
                             name="type"
@@ -411,23 +417,23 @@
                             required>
 
                             <option value="personal"
-                                @selected(old('type', 'personal') === 'personal')>
-                                Personal
+                                @selected(old('type', $editingEvent?->type ?? 'personal') === 'personal')>
+                                {{ __('Personal') }}
                             </option>
 
                             <option value="exam"
-                                @selected(old('type') === 'exam')>
-                                Exam
+                                @selected(old('type', $editingEvent?->type) === 'exam')>
+                                {{ __('Exam') }}
                             </option>
 
                             <option value="organization"
-                                @selected(old('type') === 'organization')>
-                                Organization
+                                @selected(old('type', $editingEvent?->type) === 'organization')>
+                                {{ __('Organization') }}
                             </option>
 
                             <option value="other"
-                                @selected(old('type') === 'other')>
-                                Other
+                                @selected(old('type', $editingEvent?->type) === 'other')>
+                                {{ __('Other') }}
                             </option>
 
                         </select>
@@ -435,34 +441,38 @@
 
 
                     <div class="academic-field">
-                        <label for="event-location">Location</label>
+                        <label for="event-location">{{ __('Location') }}</label>
 
                         <input
                             type="text"
                             name="location"
                             id="event-location"
-                            value="{{ old('location') }}"
-                            placeholder="Optional">
+                            value="{{ old('location', $editingEvent?->location) }}"
+                            placeholder="{{ __('Optional') }}">
                     </div>
 
 
                     <div class="academic-field">
-                        <label for="event-color">Event Color</label>
+                        <label for="event-color">{{ __('Event Color') }}</label>
 
                         <input
                             type="color"
                             class="color-input"
                             name="color"
                             id="event-color"
-                            value="{{ old('color', '#786BF6') }}">
+                            value="{{ old('color', $editingEvent?->color ?? '#786BF6') }}">
                     </div>
 
 
                     <button
                         type="submit"
                         class="academic-primary-btn full-btn">
-                        + Save Event
+                        {{ $editingEvent ? __('Save Event Changes') : __('+ Save Event') }}
                     </button>
+
+                    @if ($editingEvent)
+                        <a href="{{ route('calendar.index', ['month' => $editingEvent->event_date->format('Y-m'), 'date' => $editingEvent->event_date->toDateString()]) }}" class="text-action">{{ __('Cancel editing') }}</a>
+                    @endif
 
                 </form>
 

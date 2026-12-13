@@ -14,6 +14,17 @@ return [
     |
     */
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
+    'phone_otp' => [
+        // Only used for manual local development; disabled by default.
+        'local_log_enabled' => env('PHONE_OTP_LOCAL_LOG_ENABLED', false),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

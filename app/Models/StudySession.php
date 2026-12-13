@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class StudySession extends Model
 {
     protected $fillable = [
+        'user_id',
         'course_id',
         'duration_minutes',
         'started_at',
@@ -20,6 +21,11 @@ class StudySession extends Model
         'started_at' => 'datetime',
         'completed_at' => 'datetime',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function course(): BelongsTo
     {

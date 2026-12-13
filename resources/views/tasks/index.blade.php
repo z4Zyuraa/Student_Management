@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tasks')
+@section('title', __('Tasks'))
 
 @section('content')
 
@@ -9,13 +9,13 @@
     <!-- Heading -->
     <section class="dashboard-intro">
         <div>
-            <span class="eyebrow">TASK MANAGEMENT</span>
-            <h1>My Tasks <span>✦</span></h1>
-            <p>Organize your assignments and stay ahead of deadlines.</p>
+            <span class="eyebrow">{{ __('TASK MANAGEMENT') }}</span>
+            <h1>{{ __('My Tasks') }} <span>✦</span></h1>
+            <p>{{ __('Organize your assignments and stay ahead of deadlines.') }}</p>
         </div>
 
         <a href="#task-form" class="academic-primary-btn">
-            <span>+</span> Add Task
+            <span>+</span> {{ __('Add Task') }}
         </a>
     </section>
 
@@ -29,7 +29,7 @@
 
     @if ($errors->any())
         <div class="academic-alert error-alert">
-            <strong>Please check your input:</strong>
+            <strong>{{ __('Please check your input:') }}</strong>
             <ul>
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -44,7 +44,7 @@
 
         <article class="task-summary-card">
             <div class="task-summary-top">
-                <span>Active Tasks</span>
+                <span>{{ __('Active Tasks') }}</span>
                 <span class="task-summary-icon icon-purple">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="4" y="4" width="16" height="17" rx="2"/>
@@ -53,12 +53,12 @@
                 </span>
             </div>
             <h2>{{ $totalActive }}</h2>
-            <p>Tasks waiting to be completed</p>
+            <p>{{ __('Tasks waiting to be completed') }}</p>
         </article>
 
         <article class="task-summary-card">
             <div class="task-summary-top">
-                <span>Completed</span>
+                <span>{{ __('Completed') }}</span>
                 <span class="task-summary-icon icon-green">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
@@ -67,12 +67,12 @@
                 </span>
             </div>
             <h2>{{ $totalCompleted }}</h2>
-            <p>Successfully completed tasks</p>
+            <p>{{ __('Successfully completed tasks') }}</p>
         </article>
 
         <article class="task-summary-card">
             <div class="task-summary-top">
-                <span>Overdue</span>
+                <span>{{ __('Overdue') }}</span>
                 <span class="task-summary-icon icon-orange">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
@@ -81,7 +81,7 @@
                 </span>
             </div>
             <h2>{{ $totalOverdue }}</h2>
-            <p>Tasks past their deadlines</p>
+            <p>{{ __('Tasks past their deadlines') }}</p>
         </article>
 
     </section>
@@ -95,8 +95,8 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Create New Task</h2>
-                    <p>Add a new assignment or personal task.</p>
+                    <h2>{{ $editingTask ? __('Edit Task') : __('Create New Task') }}</h2>
+                    <p>{{ $editingTask ? __('Update the details of this task.') : __('Add a new assignment or personal task.') }}</p>
                 </div>
 
                 <span class="task-form-mark">
@@ -107,80 +107,86 @@
             </div>
 
             <form
-                action="{{ route('tasks.store') }}"
+                action="{{ $editingTask ? route('tasks.update', $editingTask) : route('tasks.store') }}"
                 method="POST"
                 class="task-form">
 
                 @csrf
+                @if ($editingTask)
+                    @method('PATCH')
+                @endif
 
                 <div class="academic-field">
-                    <label for="task-title">Task Title</label>
+                    <label for="task-title">{{ __('Task Title') }}</label>
                     <input
                         id="task-title"
                         type="text"
                         name="title"
-                        value="{{ old('title') }}"
-                        placeholder="Example: Complete database assignment"
+                        value="{{ old('title', $editingTask?->title) }}"
+                        placeholder="{{ __('Example: Complete database assignment') }}"
                         required>
                 </div>
 
                 <div class="academic-field">
-                    <label for="task-course">Related Course</label>
+                    <label for="task-course">{{ __('Related Course') }}</label>
                     <select id="task-course" name="course_id">
-                        <option value="">Personal / Other task</option>
+                        <option value="">{{ __('Personal / Other task') }}</option>
 
                         @foreach ($courses as $course)
                             <option
                                 value="{{ $course->id }}"
-                                @selected((string) old('course_id') === (string) $course->id)>
-                                {{ $course->name }}
+                                @selected((string) old('course_id', $editingTask?->course_id) === (string) $course->id)>
+                                {{ $course->name }}{{ $course->semester ? ' · ' . $course->semester->academic_year . ' ' . $course->semester->term : '' }}
                             </option>
                         @endforeach
                     </select>
 
-                    @if (!$activeSemester)
+                    @if ($courses->isEmpty())
                         <small class="task-field-hint">
-                            No active semester. You can still create personal tasks.
+                            {{ __('No courses available. You can still create personal tasks.') }}
                         </small>
                     @endif
                 </div>
 
                 <div class="academic-field">
-                    <label for="task-description">Description</label>
+                    <label for="task-description">{{ __('Description') }}</label>
                     <textarea
                         id="task-description"
                         name="description"
-                        rows="3"
-                        placeholder="Add task details...">{{ old('description') }}</textarea>
+                        rows="3">{{ old('description', $editingTask?->description) }}</textarea>
                 </div>
 
                 <div class="academic-field">
-                    <label for="task-deadline">Deadline</label>
+                    <label for="task-deadline">{{ __('Deadline') }}</label>
                     <input
                         id="task-deadline"
                         type="datetime-local"
                         name="deadline"
-                        value="{{ old('deadline') }}">
+                        value="{{ old('deadline', $editingTask?->deadline?->format('Y-m-d\TH:i')) }}">
                 </div>
 
                 <div class="academic-field">
-                    <label for="task-priority">Priority</label>
+                    <label for="task-priority">{{ __('Priority') }}</label>
                     <select id="task-priority" name="priority" required>
-                        <option value="low" @selected(old('priority', 'normal') === 'low')>
-                            Low
+                        <option value="low" @selected(old('priority', $editingTask?->priority ?? 'normal') === 'low')>
+                            {{ __('Low') }}
                         </option>
-                        <option value="normal" @selected(old('priority', 'normal') === 'normal')>
-                            Normal
+                        <option value="normal" @selected(old('priority', $editingTask?->priority ?? 'normal') === 'normal')>
+                            {{ __('Normal') }}
                         </option>
-                        <option value="high" @selected(old('priority', 'normal') === 'high')>
-                            High
+                        <option value="high" @selected(old('priority', $editingTask?->priority ?? 'normal') === 'high')>
+                            {{ __('High') }}
                         </option>
                     </select>
                 </div>
 
                 <button type="submit" class="academic-primary-btn full-btn">
-                    + Create Task
+                    {{ $editingTask ? __('Save Task Changes') : __('+ Create Task') }}
                 </button>
+
+                @if ($editingTask)
+                    <a href="{{ route('tasks.index') }}" class="text-action">{{ __('Cancel editing') }}</a>
+                @endif
 
             </form>
         </article>
@@ -191,40 +197,50 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>All Tasks</h2>
-                    <p>Track your assignments and progress.</p>
+                    <h2>{{ __('All Tasks') }}</h2>
+                    <p>{{ __('Track your assignments and progress.') }}</p>
                 </div>
 
                 <span class="task-total-badge">
-                    {{ $tasks->count() }} tasks
+                    {{ $tasks->total() }} tasks
                 </span>
             </div>
 
+
+            <!-- Task Search -->
+            <form action="{{ route('tasks.index') }}" method="GET" class="core-filter-form">
+                <input type="hidden" name="status" value="{{ $selectedStatus }}">
+                <input type="search" name="search" value="{{ $search }}" placeholder="{{ __('Search task title or description...') }}" aria-label="Search tasks">
+                <button type="submit" class="task-update-btn">{{ __('Search') }}</button>
+                @if ($search !== '')
+                    <a href="{{ route('tasks.index', ['status' => $selectedStatus]) }}" class="text-action">{{ __('Clear') }}</a>
+                @endif
+            </form>
 
             <!-- Status Filter -->
             <div class="task-filter-list">
                 <a
                     href="{{ route('tasks.index') }}"
                     class="task-filter-link {{ $selectedStatus === 'all' ? 'filter-active' : '' }}">
-                    All
+                    {{ __('All') }}
                 </a>
 
                 <a
-                    href="{{ route('tasks.index', ['status' => 'todo']) }}"
+                    href="{{ route('tasks.index', ['status' => 'todo', 'search' => $search]) }}"
                     class="task-filter-link {{ $selectedStatus === 'todo' ? 'filter-active' : '' }}">
-                    To Do
+                    {{ __('To Do') }}
                 </a>
 
                 <a
-                    href="{{ route('tasks.index', ['status' => 'in_progress']) }}"
+                    href="{{ route('tasks.index', ['status' => 'in_progress', 'search' => $search]) }}"
                     class="task-filter-link {{ $selectedStatus === 'in_progress' ? 'filter-active' : '' }}">
-                    In Progress
+                    {{ __('In Progress') }}
                 </a>
 
                 <a
-                    href="{{ route('tasks.index', ['status' => 'completed']) }}"
+                    href="{{ route('tasks.index', ['status' => 'completed', 'search' => $search]) }}"
                     class="task-filter-link {{ $selectedStatus === 'completed' ? 'filter-active' : '' }}">
-                    Completed
+                    {{ __('Completed') }}
                 </a>
             </div>
 
@@ -251,7 +267,7 @@
                                 </div>
 
                                 <p class="task-course-name">
-                                    {{ $task->course?->name ?? 'Personal / Other task' }}
+                                    {{ $task->course?->name ?? __('Personal / Other task') }}
                                 </p>
 
                                 @if ($task->description)
@@ -271,7 +287,7 @@
                                                 <path d="M12 7v5l3 2"/>
                                             </svg>
 
-                                            {{ $task->deadline->format('d M Y, H:i') }}
+                                            {{ $task->deadline->translatedFormat('d M Y, H:i') }}
 
                                             @if ($task->status === 'completed')
                                                 · Completed
@@ -283,7 +299,7 @@
                                         </span>
                                     @else
                                         <span class="task-no-deadline">
-                                            No deadline
+                                            {{ __('No deadline') }}
                                         </span>
                                     @endif
 
@@ -307,30 +323,39 @@
 
                                 <select
                                     name="status"
-                                    aria-label="Change status of {{ $task->title }}">
+                                    aria-label="{{ __('Change status of :task', ['task' => $task->title]) }}">
 
                                     <option value="todo"
                                         @selected($task->status === 'todo')>
-                                        To Do
+                                        {{ __('To Do') }}
                                     </option>
 
                                     <option value="in_progress"
                                         @selected($task->status === 'in_progress')>
-                                        In Progress
+                                        {{ __('In Progress') }}
                                     </option>
 
                                     <option value="completed"
                                         @selected($task->status === 'completed')>
-                                        Completed
+                                        {{ __('Completed') }}
                                     </option>
 
                                 </select>
 
                                 <button type="submit" class="task-update-btn">
-                                    Update
+                                    {{ __('Update') }}
                                 </button>
 
                             </form>
+
+                            <div class="core-item-actions">
+                                <a href="{{ route('tasks.index', ['edit_task' => $task->id]) }}#task-form" class="text-action">{{ __('Edit') }}</a>
+                                <form action="{{ route('tasks.destroy', $task) }}" method="POST" data-confirm="{{ __('Delete this task?') }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-action delete-action">{{ __('Delete') }}</button>
+                                </form>
+                            </div>
 
                         </div>
 
@@ -343,13 +368,19 @@
                 <div class="academic-empty task-empty">
                     <span class="empty-symbol">📝</span>
 
-                    <h3>No tasks found</h3>
+                    <h3>{{ __('No tasks found') }}</h3>
 
                     <p>
-                        Add your first task or choose another status filter.
+                        {{ __('Add your first task or choose another status filter.') }}
                     </p>
                 </div>
 
+            @endif
+
+            @if ($tasks->hasPages())
+                <div class="task-pagination">
+                    {{ $tasks->onEachSide(1)->links() }}
+                </div>
             @endif
 
         </article>

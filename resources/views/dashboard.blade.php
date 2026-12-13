@@ -10,12 +10,12 @@
     <!-- Welcome -->
     <section class="dashboard-intro">
         <div>
-            <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+            <span class="eyebrow">{{ __('YOUR PERSONAL WORKSPACE') }}</span>
 
-            <h1>Welcome back, Zam <span>✦</span></h1>
+            <h1>{{ __('Welcome back, Zam') }} <span>✦</span></h1>
 
             <p>
-                Here's what's happening with your student life today.
+                {{ __('Here\'s what\'s happening with your student life today.') }}
             </p>
         </div>
 
@@ -36,7 +36,7 @@
         <!-- Balance -->
         <article class="z-stat-card">
             <div class="z-stat-top">
-                <span class="z-stat-label">Total Balance</span>
+                <span class="z-stat-label">{{ __('Total Balance') }}</span>
 
                 <span class="z-stat-icon icon-purple">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -49,7 +49,7 @@
             <h2>Rp{{ number_format($balance, 0, ',', '.') }}</h2>
 
             <div class="z-stat-meta">
-                <span class="meta-neutral">Personal finance</span>
+                <span class="meta-neutral">{{ __('Personal finance') }}</span>
             </div>
         </article>
 
@@ -57,7 +57,7 @@
         <!-- Active Tasks -->
         <article class="z-stat-card">
             <div class="z-stat-top">
-                <span class="z-stat-label">Active Tasks</span>
+                <span class="z-stat-label">{{ __('Active Tasks') }}</span>
 
                 <span class="z-stat-icon icon-orange">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -67,10 +67,10 @@
                 </span>
             </div>
 
-            <h2>{{ $totalActiveTasks }} <small>tasks</small></h2>
+            <h2>{{ $totalActiveTasks }} <small>{{ __('tasks') }}</small></h2>
 
             <div class="z-stat-meta">
-                <span class="meta-warning">To Do & In Progress</span>
+                <span class="meta-warning">{{ __('To Do & In Progress') }}</span>
             </div>
         </article>
 
@@ -79,7 +79,7 @@
         <article class="z-stat-card">
 
             <div class="z-stat-top">
-                <span class="z-stat-label">Study Time</span>
+                <span class="z-stat-label">{{ __('Study Time') }}</span>
 
                 <span class="z-stat-icon icon-blue">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -107,7 +107,7 @@
         <!-- Completed Tasks -->
         <article class="z-stat-card">
             <div class="z-stat-top">
-                <span class="z-stat-label">Completed Tasks</span>
+                <span class="z-stat-label">{{ __('Completed Tasks') }}</span>
 
                 <span class="z-stat-icon icon-green">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -117,10 +117,10 @@
                 </span>
             </div>
 
-            <h2>{{ $totalCompletedTasks }} <small>tasks</small></h2>
+            <h2>{{ $totalCompletedTasks }} <small>{{ __('tasks') }}</small></h2>
 
             <div class="z-stat-meta">
-                <span class="meta-success">Successfully completed</span>
+                <span class="meta-success">{{ __('Successfully completed') }}</span>
             </div>
         </article>
 
@@ -135,17 +135,17 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Today's Schedule</h2>
+                    <h2>{{ __('Today\'s Schedule') }}</h2>
 
                     <p>
                         {{ $todayName }}
-                        · {{ $activeSemester?->name ?? 'No active semester' }}
+                        · {{ $activeSemester?->name ?? __('No active semester') }}
                     </p>
                 </div>
 
                 <a href="{{ route('academic.index') }}"
                     class="z-text-link">
-                    View schedule
+                    {{ __('View schedule') }}
                 </a>
             </div>
 
@@ -197,11 +197,10 @@
                 <div class="dashboard-empty">
                     <span class="empty-symbol">📅</span>
 
-                    <h3>No classes scheduled</h3>
+                    <h3>{{ __('No classes scheduled') }}</h3>
 
                     <p>
-                        There are no courses scheduled for today
-                        in your active semester.
+                        {{ __('There are no courses scheduled for today in your active semester.') }}
                     </p>
 
                 </div>
@@ -216,13 +215,13 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Upcoming Tasks</h2>
-                    <p>Your nearest unfinished deadlines</p>
+                    <h2>{{ __('Upcoming Tasks') }}</h2>
+                    <p>{{ __('Your nearest unfinished deadlines') }}</p>
                 </div>
 
                 <a href="{{ route('tasks.index') }}"
                     class="z-text-link">
-                    View all
+                    {{ __('View all') }}
                 </a>
             </div>
 
@@ -240,14 +239,14 @@
                                 <h3>{{ $task->title }}</h3>
 
                                 <p>
-                                    {{ $task->course?->name ?? 'Personal / Other task' }}
+                                    {{ $task->course?->name ?? __('Personal / Other task') }}
                                 </p>
                             </div>
 
                             @if ($task->deadline->isPast())
 
                                 <span class="deadline-badge deadline-soon">
-                                    Overdue
+                                    {{ __('Overdue') }}
                                 </span>
 
                             @elseif ($task->deadline->lessThanOrEqualTo(now()->addDays(2)))
@@ -280,10 +279,10 @@
                 <div class="dashboard-empty">
                     <span class="empty-symbol">✓</span>
 
-                    <h3>You're all caught up!</h3>
+                    <h3>{{ __('You\'re all caught up!') }}</h3>
 
                     <p>
-                        No unfinished tasks with deadlines.
+                        {{ __('No unfinished tasks with deadlines.') }}
                     </p>
                 </div>
 
@@ -299,13 +298,13 @@
 
         <div class="z-panel-heading">
             <div>
-                <h2>Upcoming Events</h2>
-                <p>Your upcoming activities and important events.</p>
+                <h2>{{ __('Upcoming Events') }}</h2>
+                <p>{{ __('Your upcoming activities and important events.') }}</p>
             </div>
 
             <a href="{{ route('calendar.index') }}"
                 class="z-text-link">
-                View Calendar
+                {{ __('View Calendar') }}
             </a>
         </div>
 
@@ -378,16 +377,15 @@
             <div class="dashboard-empty">
                 <span class="empty-symbol">📅</span>
 
-                <h3>No upcoming events</h3>
+                <h3>{{ __('No upcoming events') }}</h3>
 
                 <p>
-                    Your personal events and important activities
-                    will appear here.
+                    {{ __('Your personal events and important activities will appear here.') }}
                 </p>
 
                 <a href="{{ route('calendar.index') }}"
                     class="z-text-link">
-                    Add your first event →
+                    {{ __('Add your first event →') }}
                 </a>
             </div>
 
@@ -404,7 +402,7 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Active Semester Courses</h2>
+                    <h2>{{ __('Active Semester Courses') }}</h2>
 
                     <p>
                         {{ $activeSemester
@@ -415,7 +413,7 @@
 
                 <a href="{{ route('academic.index') }}"
                     class="z-text-link">
-                    View all
+                    {{ __('View all') }}
                 </a>
             </div>
 
@@ -436,12 +434,12 @@
                                 <strong>{{ $course->name }}</strong>
 
                                 <small>
-                                    {{ $course->code ?: 'No course code' }}
+                                    {{ $course->code ?: __('No course code') }}
                                     · {{ $course->sks }} SKS
                                 </small>
 
                                 <small>
-                                    {{ $course->day_of_week ?? 'Schedule not set' }}
+                                    {{ $course->day_of_week ?? __('Schedule not set') }}
 
                                     @if ($course->start_time)
                                         · {{ substr($course->start_time, 0, 5) }}
@@ -460,11 +458,10 @@
                 <div class="dashboard-empty">
                     <span class="empty-symbol">📚</span>
 
-                    <h3>No courses available</h3>
+                    <h3>{{ __('No courses available') }}</h3>
 
                     <p>
-                        Activate a semester and add your courses
-                        to see them here.
+                        {{ __('Activate a semester and add your courses to see them here.') }}
                     </p>
 
                 </div>
@@ -479,13 +476,13 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Recent Transactions</h2>
-                    <p>Your latest money activity</p>
+                    <h2>{{ __('Recent Transactions') }}</h2>
+                    <p>{{ __('Your latest money activity') }}</p>
                 </div>
 
                 <a href="{{ route('finance.index') }}"
                     class="z-text-link">
-                    View all
+                    {{ __('View all') }}
                 </a>
             </div>
 
@@ -549,10 +546,10 @@
                 <div class="dashboard-empty">
                     <span class="empty-symbol">💸</span>
 
-                    <h3>No transactions yet</h3>
+                    <h3>{{ __('No transactions yet') }}</h3>
 
                     <p>
-                        Your recent income and expenses will appear here.
+                        {{ __('Your recent income and expenses will appear here.') }}
                     </p>
 
                 </div>

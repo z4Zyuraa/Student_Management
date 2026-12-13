@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CalendarEvent extends Model
 {
     protected $fillable = [
+        'user_id',
         'title',
         'description',
         'event_date',
@@ -22,4 +24,9 @@ class CalendarEvent extends Model
         'event_date' => 'date',
         'is_all_day' => 'boolean',
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -8,15 +8,18 @@ use Illuminate\Http\Request;
 
 class AcademicController extends Controller
 {
-    // Menampilkan halaman Academic
     public function index(Request $request)
     {
-        $semesters = Semester::with('courses')
+        $userId = $request->user()->id;
+
+        $semesters = Semester::where('user_id', $userId)
+            ->with(['courses' => function ($query) use ($userId) {
+                $query->where('user_id', $userId);
+            }])
             ->orderByDesc('academic_year')
             ->get();
 
         $activeSemester = $semesters->firstWhere('is_active', true);
-
         $selectedSemester = null;
 
         if ($request->filled('semester')) {
@@ -26,12 +29,9 @@ class AcademicController extends Controller
             );
         }
 
-        if (!$selectedSemester) {
-            $selectedSemester = $activeSemester ?? $semesters->first();
-        }
-        // Mengambil mata kuliah yang akan diedit
-        $editingCourse = null;
+        $selectedSemester ??= $activeSemester ?? $semesters->first();
 
+        $editingCourse = null;
         if ($selectedSemester && $request->filled('edit_course')) {
             $editingCourse = $selectedSemester->courses->firstWhere(
                 'id',
@@ -40,7 +40,6 @@ class AcademicController extends Controller
         }
 
         $editingSemester = null;
-
         if ($request->filled('edit_semester')) {
             $editingSemester = $semesters->firstWhere(
                 'id',
@@ -57,80 +56,69 @@ class AcademicController extends Controller
         ));
     }
 
-    // Menambahkan semester baru
     public function storeSemester(Request $request)
     {
+        $userId = $request->user()->id;
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'academic_year' => [
-                'required',
-                'regex:/^\d{4}\/\d{4}$/',
-            ],
+            'academic_year' => ['required', 'regex:/^\d{4}\/\d{4}$/'],
             'term' => 'required|in:Ganjil,Genap,Antara',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'is_active' => 'nullable|boolean',
         ]);
 
-        $duplicate = Semester::where(
-            'academic_year',
-            $validated['academic_year']
-        )
+        $duplicate = Semester::where('user_id', $userId)
+            ->where('academic_year', $validated['academic_year'])
             ->where('term', $validated['term'])
             ->exists();
 
         if ($duplicate) {
             return back()
-                ->withErrors([
-                    'term' => 'Semester tersebut sudah terdaftar.',
-                ])
+                ->withErrors(['term' => 'Semester tersebut sudah terdaftar.'])
                 ->withInput();
         }
 
-        $makeActive = !Semester::exists()
+        $makeActive = !Semester::where('user_id', $userId)->exists()
             || $request->boolean('is_active');
 
         if ($makeActive) {
-            Semester::query()->update([
-                'is_active' => false,
-            ]);
+            Semester::where('user_id', $userId)->update(['is_active' => false]);
         }
 
         $semester = Semester::create([
             ...$validated,
+            'user_id' => $userId,
             'is_active' => $makeActive,
         ]);
 
         return redirect()
-            ->route('academic.index', [
-                'semester' => $semester->id,
-            ])
+            ->route('academic.index', ['semester' => $semester->id])
             ->with('success', 'Semester berhasil ditambahkan!');
     }
 
     public function updateSemester(Request $request, Semester $semester)
     {
+        $userId = $request->user()->id;
+        abort_unless((int) $semester->user_id === (int) $userId, 404);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'academic_year' => [
-                'required',
-                'regex:/^\d{4}\/\d{4}$/',
-            ],
+            'academic_year' => ['required', 'regex:/^\d{4}\/\d{4}$/'],
             'term' => 'required|in:Ganjil,Genap,Antara',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'is_active' => 'nullable|boolean',
         ]);
 
-        $duplicateSemester = Semester::where(
-            'academic_year',
-            $validated['academic_year']
-        )
+        $duplicate = Semester::where('user_id', $userId)
+            ->where('academic_year', $validated['academic_year'])
             ->where('term', $validated['term'])
             ->where('id', '!=', $semester->id)
             ->exists();
 
-        if ($duplicateSemester) {
+        if ($duplicate) {
             return back()
                 ->withErrors([
                     'academic_year' => 'Semester dengan tahun akademik dan periode tersebut sudah terdaftar.',
@@ -141,7 +129,8 @@ class AcademicController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
 
         if ($validated['is_active']) {
-            Semester::where('id', '!=', $semester->id)
+            Semester::where('user_id', $userId)
+                ->where('id', '!=', $semester->id)
                 ->update(['is_active' => false]);
         }
 
@@ -152,34 +141,32 @@ class AcademicController extends Controller
             ->with('success', 'Semester berhasil diperbarui!');
     }
 
-    public function destroySemester(Semester $semester)
+    public function destroySemester(Request $request, Semester $semester)
     {
-        $wasActive = $semester->is_active;
+        $userId = $request->user()->id;
+        abort_unless((int) $semester->user_id === (int) $userId, 404);
 
-        // Hapus semester beserta data terkait sesuai aturan foreign key.
+        $wasActive = $semester->is_active;
         $semester->delete();
 
-        // Jika semester yang dihapus adalah semester aktif,
-        // aktifkan semester lain yang paling baru.
         if ($wasActive) {
-            $nextSemester = Semester::orderByDesc('academic_year')
+            $nextSemester = Semester::where('user_id', $userId)
+                ->orderByDesc('academic_year')
                 ->orderByDesc('id')
                 ->first();
 
             if ($nextSemester) {
-                $nextSemester->update([
-                    'is_active' => true
-                ]);
+                $nextSemester->update(['is_active' => true]);
             }
         }
 
-        $activeSemester = Semester::where('is_active', true)->first();
+        $activeSemester = Semester::where('user_id', $userId)
+            ->where('is_active', true)
+            ->first();
 
         if ($activeSemester) {
             return redirect()
-                ->route('academic.index', [
-                    'semester' => $activeSemester->id
-                ])
+                ->route('academic.index', ['semester' => $activeSemester->id])
                 ->with('success', 'Semester berhasil dihapus!');
         }
 
@@ -188,97 +175,112 @@ class AcademicController extends Controller
             ->with('success', 'Semester berhasil dihapus!');
     }
 
-    // Mengaktifkan semester yang dipilih
-    public function activateSemester(Semester $semester)
+    public function activateSemester(Request $request, Semester $semester)
     {
-        Semester::query()->update([
-            'is_active' => false,
-        ]);
+        $userId = $request->user()->id;
+        abort_unless((int) $semester->user_id === (int) $userId, 404);
 
-        $semester->update([
-            'is_active' => true,
-        ]);
+        Semester::where('user_id', $userId)->update(['is_active' => false]);
+        $semester->update(['is_active' => true]);
 
         return redirect()
-            ->route('academic.index', [
-                'semester' => $semester->id,
-            ])
+            ->route('academic.index', ['semester' => $semester->id])
             ->with('success', 'Semester aktif berhasil diubah!');
     }
 
-    // Menambahkan mata kuliah
     public function storeCourse(Request $request)
     {
+        $userId = $request->user()->id;
+
         $validated = $request->validate([
-            'semester_id' => 'required|exists:semesters,id',
+            'semester_id' => 'required|integer|exists:semesters,id',
             'name' => 'required|string|max:255',
             'code' => 'nullable|string|max:30',
             'sks' => 'required|integer|min:1|max:8',
             'lecturer' => 'nullable|string|max:255',
-            'day_of_week' => [
-                'nullable',
-                'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
-            ],
-            'start_time' => 'nullable|date_format:H:i',
-            'end_time' => 'nullable|date_format:H:i',
+            'day_of_week' => 'nullable|required_with:start_time,end_time|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
+            'start_time' => 'nullable|required_with:day_of_week,end_time|date_format:H:i',
+            'end_time' => 'nullable|required_with:day_of_week,start_time|date_format:H:i|after:start_time',
             'room' => 'nullable|string|max:100',
-            'color' => [
-                'nullable',
-                'regex:/^#[0-9A-Fa-f]{6}$/',
-            ],
+            'color' => 'nullable|regex:/^#[0-9A-Fa-f]{6}$/',
         ]);
 
-        $validated['color'] = $validated['color'] ?? '#786BF6';
+        $semester = Semester::where('user_id', $userId)
+            ->findOrFail($validated['semester_id']);
 
-        $course = Course::create($validated);
+        $this->ensureNoScheduleOverlap($validated, $userId, $semester->id);
+
+        $validated['color'] = $validated['color'] ?? '#786BF6';
+        $course = $semester->courses()->create([
+            ...$validated,
+            'user_id' => $userId,
+        ]);
 
         return redirect()
-            ->route('academic.index', [
-                'semester' => $course->semester_id,
-            ])
+            ->route('academic.index', ['semester' => $course->semester_id])
             ->with('success', 'Mata kuliah berhasil ditambahkan!');
     }
 
-    // Mengubah data mata kuliah
     public function updateCourse(Request $request, Course $course)
     {
+        abort_unless((int) $course->user_id === (int) $request->user()->id, 404);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'code' => 'nullable|string|max:30',
             'sks' => 'required|integer|min:1|max:8',
             'lecturer' => 'nullable|string|max:255',
-            'day_of_week' => [
-                'nullable',
-                'in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
-            ],
-            'start_time' => 'nullable|date_format:H:i',
-            'end_time' => 'nullable|date_format:H:i',
+            'day_of_week' => 'nullable|required_with:start_time,end_time|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
+            'start_time' => 'nullable|required_with:day_of_week,end_time|date_format:H:i',
+            'end_time' => 'nullable|required_with:day_of_week,start_time|date_format:H:i|after:start_time',
             'room' => 'nullable|string|max:100',
-            'color' => [
-                'nullable',
-                'regex:/^#[0-9A-Fa-f]{6}$/',
-            ],
+            'color' => 'nullable|regex:/^#[0-9A-Fa-f]{6}$/',
         ]);
 
-        $validated['color'] = $validated['color'] ?? $course->color ?? '#786BF6';
+        $this->ensureNoScheduleOverlap($validated, $course->user_id, $course->semester_id, $course->id);
 
+        $validated['color'] = $validated['color'] ?? $course->color ?? '#786BF6';
         $course->update($validated);
 
         return redirect()
-            ->route('academic.index', [
-                'semester' => $course->semester_id,
-            ])
+            ->route('academic.index', ['semester' => $course->semester_id])
             ->with('success', 'Mata kuliah berhasil diperbarui!');
     }
 
-    public function destroyCourse(Course $course)
+    public function destroyCourse(Request $request, Course $course)
     {
-        $semesterId = $course->semester_id;
+        abort_unless((int) $course->user_id === (int) $request->user()->id, 404);
 
+        $semesterId = $course->semester_id;
         $course->delete();
 
         return redirect()
             ->route('academic.index', ['semester' => $semesterId])
             ->with('success', 'Mata kuliah berhasil dihapus!');
+    }
+
+    private function ensureNoScheduleOverlap(array $validated, int $userId, int $semesterId, ?int $ignoreCourseId = null): void
+    {
+        if (empty($validated['day_of_week']) || empty($validated['start_time']) || empty($validated['end_time'])) {
+            return;
+        }
+
+        $overlapQuery = Course::where('user_id', $userId)
+            ->where('semester_id', $semesterId)
+            ->where('day_of_week', $validated['day_of_week'])
+            ->whereNotNull('start_time')
+            ->whereNotNull('end_time')
+            ->where('start_time', '<', $validated['end_time'])
+            ->where('end_time', '>', $validated['start_time']);
+
+        if ($ignoreCourseId !== null) {
+            $overlapQuery->where('id', '!=', $ignoreCourseId);
+        }
+
+        if ($overlapQuery->exists()) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'start_time' => 'This course overlaps with another class in the same semester.',
+            ]);
+        }
     }
 }

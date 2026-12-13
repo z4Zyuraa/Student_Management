@@ -2,25 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CalendarEvent;
 use App\Models\Semester;
+use App\Models\StudySession;
 use App\Models\Task;
 use App\Models\Transaction;
-use App\Models\CalendarEvent;
-use App\Models\StudySession;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Active semester and its courses
-        $activeSemester = Semester::where('is_active', true)
+        $userId = $request->user()->id;
+
+        // Active semester and its courses belong to the signed-in user.
+        $activeSemester = Semester::where('user_id', $userId)
+            ->where('is_active', true)
             ->first();
 
         $activeCourses = $activeSemester
-            ? $activeSemester->courses()->orderBy('name')->get()
+            ? $activeSemester->courses()->where('user_id', $userId)->orderBy('name')->get()
             : collect();
 
-        // Get today's classes
+        // Get today's classes.
         $days = [
             0 => 'Minggu',
             1 => 'Senin',
@@ -35,76 +39,64 @@ class DashboardController extends Controller
 
         $todayCourses = $activeSemester
             ? $activeSemester->courses()
+                ->where('user_id', $userId)
                 ->where('day_of_week', $todayName)
                 ->orderBy('start_time')
                 ->get()
             : collect();
 
-        // Task statistics
-        $totalActiveTasks = Task::whereIn('status', [
-            'todo',
-            'in_progress',
-        ])->count();
+        // Task statistics are limited to the current user.
+        $totalActiveTasks = Task::where('user_id', $userId)
+            ->whereIn('status', ['todo', 'in_progress'])
+            ->count();
 
-        $totalCompletedTasks = Task::where(
-            'status',
-            'completed'
-        )->count();
+        $totalCompletedTasks = Task::where('user_id', $userId)
+            ->where('status', 'completed')
+            ->count();
 
-        // Upcoming and overdue tasks
         $upcomingTasks = Task::with('course')
+            ->where('user_id', $userId)
             ->whereIn('status', ['todo', 'in_progress'])
             ->whereNotNull('deadline')
             ->orderBy('deadline')
             ->take(4)
             ->get();
 
-        // Finance summary
-        $totalIncome = Transaction::where(
-            'type',
-            'income'
-        )->sum('amount');
+        // Finance summary belongs to the current user.
+        $totalIncome = Transaction::where('user_id', $userId)
+            ->where('type', 'income')
+            ->sum('amount');
 
-        $totalExpense = Transaction::where(
-            'type',
-            'expense'
-        )->sum('amount');
+        $totalExpense = Transaction::where('user_id', $userId)
+            ->where('type', 'expense')
+            ->sum('amount');
 
         $balance = $totalIncome - $totalExpense;
 
-        // Latest transactions
-        $recentTransactions = Transaction::orderByDesc(
-            'transaction_date'
-        )
+        $recentTransactions = Transaction::where('user_id', $userId)
+            ->orderByDesc('transaction_date')
             ->orderByDesc('id')
             ->take(4)
             ->get();
 
-        
-        // Upcoming personal events
-        $upcomingEvents = CalendarEvent::whereDate(
-            'event_date',
-            '>=',
-            now()->toDateString()
-        )
+        $upcomingEvents = CalendarEvent::where('user_id', $userId)
+            ->whereDate('event_date', '>=', now()->toDateString())
             ->orderBy('event_date')
             ->orderByRaw('CASE WHEN is_all_day = 1 THEN 0 ELSE 1 END')
             ->orderBy('start_time')
             ->take(5)
             ->get();
 
-        
-        // Weekly study statistics
+        // Weekly study statistics belong to the current user.
         $weekStart = now()->startOfWeek();
         $weekEnd = now()->endOfWeek();
 
-        $weeklyStudyMinutes = StudySession::whereNotNull('completed_at')
-            ->whereBetween('completed_at', [$weekStart, $weekEnd])
-            ->sum('duration_minutes');
+        $weeklyStudyQuery = StudySession::where('user_id', $userId)
+            ->whereNotNull('completed_at')
+            ->whereBetween('completed_at', [$weekStart, $weekEnd]);
 
-        $weeklySessionsCount = StudySession::whereNotNull('completed_at')
-            ->whereBetween('completed_at', [$weekStart, $weekEnd])
-            ->count();
+        $weeklyStudyMinutes = (clone $weeklyStudyQuery)->sum('duration_minutes');
+        $weeklySessionsCount = (clone $weeklyStudyQuery)->count();
 
         return view('dashboard', compact(
             'activeSemester',
@@ -120,7 +112,7 @@ class DashboardController extends Controller
             'recentTransactions',
             'upcomingEvents',
             'weeklyStudyMinutes',
-            'weeklySessionsCount'   
+            'weeklySessionsCount'
         ));
     }
 }

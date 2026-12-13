@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Study Planner')
+@section('title', __('Study Planner'))
 
 @section('content')
 
@@ -9,15 +9,15 @@
     <!-- Heading -->
     <section class="dashboard-intro">
         <div>
-            <span class="eyebrow">LEARNING MANAGEMENT</span>
-            <h1>Study Planner <span>✦</span></h1>
-            <p>Build better learning habits and achieve your study goals.</p>
+            <span class="eyebrow">{{ __('LEARNING MANAGEMENT') }}</span>
+            <h1>{{ __('Study Planner') }} <span>✦</span></h1>
+            <p>{{ __('Build better learning habits and achieve your study goals.') }}</p>
         </div>
 
         <div class="date-pill">
-            {{ $weekStart->format('d M') }}
+            {{ $weekStart->translatedFormat('d M') }}
             -
-            {{ $weekEnd->format('d M Y') }}
+            {{ $weekEnd->translatedFormat('d M Y') }}
         </div>
     </section>
 
@@ -31,7 +31,7 @@
 
     @if ($errors->any())
         <div class="academic-alert error-alert">
-            <strong>Please check your input:</strong>
+            <strong>{{ __('Please check your input:') }}</strong>
 
             <ul>
                 @foreach ($errors->all() as $error)
@@ -47,7 +47,7 @@
 
         <article class="z-stat-card">
             <div class="z-stat-top">
-                <span class="z-stat-label">Study Time</span>
+                <span class="z-stat-label">{{ __('Study Time') }}</span>
 
                 <span class="z-stat-icon icon-purple">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -63,14 +63,14 @@
             </h2>
 
             <div class="z-stat-meta">
-                <span class="meta-neutral">This week</span>
+                <span class="meta-neutral">{{ __('This week') }}</span>
             </div>
         </article>
 
 
         <article class="z-stat-card">
             <div class="z-stat-top">
-                <span class="z-stat-label">Focus Sessions</span>
+                <span class="z-stat-label">{{ __('Focus Sessions') }}</span>
 
                 <span class="z-stat-icon icon-blue">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -83,14 +83,14 @@
             <h2>{{ $weeklySessionsCount }}</h2>
 
             <div class="z-stat-meta">
-                <span class="meta-neutral">Completed this week</span>
+                <span class="meta-neutral">{{ __('Completed this week') }}</span>
             </div>
         </article>
 
 
         <article class="z-stat-card">
             <div class="z-stat-top">
-                <span class="z-stat-label">Study Goals</span>
+                <span class="z-stat-label">{{ __('Study Goals') }}</span>
 
                 <span class="z-stat-icon icon-green">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -104,7 +104,7 @@
             <h2>{{ $goals->count() }}</h2>
 
             <div class="z-stat-meta">
-                <span class="meta-neutral">Weekly goals</span>
+                <span class="meta-neutral">{{ __('Weekly goals') }}</span>
             </div>
         </article>
 
@@ -115,17 +115,22 @@
     <section class="study-workspace">
 
         <!-- Pomodoro Timer -->
-        <article class="z-panel pomodoro-panel">
+        <article
+            class="z-panel pomodoro-panel"
+            data-focus-duration="{{ $preferences->focus_duration_minutes ?? 25 }}"
+            data-short-break-duration="{{ $preferences->short_break_minutes ?? 5 }}"
+            data-long-break-duration="{{ $preferences->long_break_minutes ?? 15 }}"
+            data-focus-save-url="{{ route('settings.study.focus-duration') }}">
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Focus Timer</h2>
-                    <p>Stay focused, one session at a time.</p>
+                    <h2>{{ __('Focus Timer') }}</h2>
+                    <p>{{ __('Stay focused, one session at a time.') }}</p>
                 </div>
 
                 <span class="pomodoro-indicator">
                     <span></span>
-                    READY TO FOCUS
+                    {{ __('READY TO FOCUS') }}
                 </span>
             </div>
 
@@ -137,21 +142,21 @@
                     type="button"
                     class="pomodoro-mode active-mode"
                     data-mode="focus">
-                    Focus
+                    {{ __('Focus') }}
                 </button>
 
                 <button
                     type="button"
                     class="pomodoro-mode"
                     data-mode="short">
-                    Short Break
+                    {{ __('Short Break') }}
                 </button>
 
                 <button
                     type="button"
                     class="pomodoro-mode"
                     data-mode="long">
-                    Long Break
+                    {{ __('Long Break') }}
                 </button>
 
             </div>
@@ -159,8 +164,8 @@
             <div class="focus-duration-setting" id="focus-duration-setting">
 
                 <div class="focus-duration-info">
-                    <strong>Focus Duration</strong>
-                    <small>Minimum 25 minutes</small>
+                    <strong>{{ __('Focus Duration') }}</strong>
+                    <small>{{ __('Minimum 25 minutes') }}</small>
                 </div>
 
                 <div class="focus-duration-controls">
@@ -172,7 +177,7 @@
                     <input
                         type="number"
                         id="focus-duration"
-                        value="25"
+                        value="{{ $preferences->focus_duration_minutes ?? 25 }}"
                         min="25"
                         max="180"
                         step="5">
@@ -190,7 +195,7 @@
             <article class="z-stat-card">
 
                 <div class="z-stat-top">
-                    <span class="z-stat-label">Study Time</span>
+                    <span class="z-stat-label">{{ __('Study Time') }}</span>
 
                     <span class="z-stat-icon icon-blue">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -217,13 +222,13 @@
             <div class="pomodoro-display">
 
                 <span class="pomodoro-label" id="timer-label">
-                    FOCUS SESSION
+                    {{ __('FOCUS SESSION') }}
                 </span>
 
-                <strong id="timer-display">25:00</strong>
+                <strong id="timer-display">{{ sprintf('%02d:00', $preferences->focus_duration_minutes ?? 25) }}</strong>
 
                 <p id="timer-status">
-                    Ready when you are.
+                    {{ __('Ready when you are.') }}
                 </p>
 
                 <div class="timer-progress-track">
@@ -238,12 +243,12 @@
 
             <!-- Course Selection -->
             <div class="academic-field timer-course-field">
-                <label for="timer-course">Study Subject</label>
+                <label for="timer-course">{{ __('Study Subject') }}</label>
 
                 <select id="timer-course">
 
-                    <option value="">Personal / General Study</option>
-                    <option value="">Personal / Exam Study</option>
+                    <option value="">{{ __('Personal / General Study') }}</option>
+                    <option value="">{{ __('Personal / Exam Study') }}</option>
 
                     @foreach ($courses as $course)
 
@@ -264,7 +269,7 @@
                     type="button"
                     class="timer-start-btn"
                     id="timer-start">
-                    START
+                    {{ __('START') }}
                 </button>
 
                 <button
@@ -272,14 +277,14 @@
                     class="timer-secondary-btn"
                     id="timer-pause"
                     disabled>
-                    PAUSE
+                    {{ __('PAUSE') }}
                 </button>
 
                 <button
                     type="button"
                     class="timer-secondary-btn"
                     id="timer-reset">
-                    RESET
+                    {{ __('RESET') }}
                 </button>
 
             </div>
@@ -313,20 +318,20 @@
 
                 <div class="academic-field">
                     <label for="session-notes">
-                        Session Notes (Optional)
+                        {{ __('Session Notes (Optional)') }}
                     </label>
 
                     <input
                         type="text"
                         name="notes"
                         id="session-notes"
-                        placeholder="What did you learn?">
+                        placeholder="{{ __('What did you learn?') }}">
                 </div>
 
                 <button
                     type="submit"
                     class="academic-primary-btn full-btn">
-                    ✓ Save Completed Session
+                    {{ __('✓ Save Completed Session') }}
                 </button>
 
             </form>
@@ -339,8 +344,8 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Weekly Study Goals</h2>
-                    <p>Set your learning targets for this week.</p>
+                    <h2>{{ __('Weekly Study Goals') }}</h2>
+                    <p>{{ __('Set your learning targets for this week.') }}</p>
                 </div>
 
                 <span class="task-total-badge">
@@ -353,22 +358,26 @@
             @if ($courses->isNotEmpty())
 
                 <form
-                    action="{{ route('study-planner.goals.store') }}"
+                    id="goal-form"
+                    action="{{ $editingGoal ? route('study-planner.goals.update', $editingGoal) : route('study-planner.goals.store') }}"
                     method="POST"
                     class="study-goal-form">
 
                     @csrf
+                    @if ($editingGoal)
+                        @method('PATCH')
+                    @endif
 
                     <div class="academic-field">
-                        <label for="goal-course">Select Course</label>
+                        <label for="goal-course">{{ __('Select Course') }}</label>
 
                         <select id="goal-course" name="course_id" required>
-                            <option value="">Choose a course</option>
+                            <option value="">{{ __('Choose a course') }}</option>
 
                             @foreach ($courses as $course)
                                 <option
                                     value="{{ $course->id }}"
-                                    @selected((string) old('course_id') === (string) $course->id)>
+                                    @selected((string) old('course_id', $editingGoal?->course_id) === (string) $course->id)>
                                     {{ $course->name }}
                                 </option>
                             @endforeach
@@ -377,7 +386,7 @@
                     </div>
 
                     <div class="academic-field">
-                        <label for="goal-hours">Weekly Target (Hours)</label>
+                        <label for="goal-hours">{{ __('Weekly Target (Hours)') }}</label>
 
                         <input
                             type="number"
@@ -386,13 +395,17 @@
                             min="0.5"
                             max="40"
                             step="0.5"
-                            value="{{ old('target_hours', 5) }}"
+                            value="{{ old('target_hours', $editingGoal ? number_format($editingGoal->target_minutes / 60, 1, '.', '') : 5) }}"
                             required>
                     </div>
 
                     <button type="submit" class="academic-primary-btn full-btn">
-                        + Save Weekly Goal
+                        {{ $editingGoal ? __('Update Weekly Goal') : __('+ Save Weekly Goal') }}
                     </button>
+
+                    @if ($editingGoal)
+                        <a href="{{ route('study-planner.index') }}" class="text-action">{{ __('Cancel editing') }}</a>
+                    @endif
 
                 </form>
 
@@ -401,11 +414,10 @@
                 <div class="academic-empty">
                     <span class="empty-symbol">📚</span>
 
-                    <h3>No active courses</h3>
+                    <h3>{{ __('No active courses') }}</h3>
 
                     <p>
-                        Add courses in Academic before creating
-                        subject-specific study goals.
+                        {{ __('Add courses in Academic before creating subject-specific study goals.') }}
                     </p>
                 </div>
 
@@ -416,8 +428,8 @@
             <div class="study-goal-list">
 
                 <div class="study-goal-heading">
-                    <h3>Your Progress</h3>
-                    <span>This Week</span>
+                    <h3>{{ __('Your Progress') }}</h3>
+                    <span>{{ __('This Week') }}</span>
                 </div>
 
                 @forelse ($goals as $goal)
@@ -439,6 +451,15 @@
                                 {{ $goal->progress }}%
                             </span>
 
+                        </div>
+
+                        <div class="core-item-actions study-goal-actions">
+                            <a href="{{ route('study-planner.index', ['edit_goal' => $goal->id]) }}#goal-form" class="text-action">{{ __('Edit') }}</a>
+                            <form action="{{ route('study-planner.goals.destroy', $goal) }}" method="POST" data-confirm="{{ __('Delete this weekly study goal?') }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-action delete-action">{{ __('Delete') }}</button>
+                            </form>
                         </div>
 
 
@@ -471,10 +492,10 @@
                     <div class="academic-empty compact-empty">
                         <span class="empty-symbol">🎯</span>
 
-                        <h3>No weekly goals yet</h3>
+                        <h3>{{ __('No weekly goals yet') }}</h3>
 
                         <p>
-                            Set your first study target using the form above.
+                            {{ __('Set your first study target using the form above.') }}
                         </p>
                     </div>
 
@@ -492,8 +513,8 @@
 
         <div class="z-panel-heading">
             <div>
-                <h2>Recent Study Sessions</h2>
-                <p>Your latest completed focus sessions.</p>
+                <h2>{{ __('Recent Study Sessions') }}</h2>
+                <p>{{ __('Your latest completed focus sessions.') }}</p>
             </div>
 
             <span class="task-total-badge">
@@ -520,11 +541,11 @@
                         <div class="study-session-detail">
 
                             <strong>
-                                {{ $session->course?->name ?? 'Personal / General Study' }}
+                                {{ $session->course?->name ?? __('Personal / General Study') }}
                             </strong>
 
                             <span>
-                                {{ $session->completed_at->format('d M Y · H:i') }}
+                                {{ $session->completed_at->translatedFormat('d M Y · H:i') }}
                             </span>
 
                             @if ($session->notes)
@@ -533,9 +554,16 @@
 
                         </div>
 
-                        <strong class="study-session-duration">
-                            {{ $session->duration_minutes }} min
-                        </strong>
+                        <div class="study-session-actions">
+                            <strong class="study-session-duration">
+                                {{ $session->duration_minutes }} min
+                            </strong>
+                            <form action="{{ route('study-planner.sessions.destroy', $session) }}" method="POST" data-confirm="{{ __('Delete this study session?') }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-action delete-action">{{ __('Delete') }}</button>
+                            </form>
+                        </div>
 
                     </div>
 
@@ -548,11 +576,10 @@
             <div class="academic-empty">
                 <span class="empty-symbol">⏱️</span>
 
-                <h3>No study sessions yet</h3>
+                <h3>{{ __('No study sessions yet') }}</h3>
 
                 <p>
-                    Complete your first Pomodoro session to see
-                    your study history here.
+                    {{ __('Complete your first Pomodoro session to see your study history here.') }}
                 </p>
             </div>
 
@@ -564,9 +591,30 @@
 
 
 <!-- POMODORO TIMER SCRIPT -->
+@php
+    $timerMessages = [
+        'preferenceSaveFailed' => __('The preference could not be saved.'),
+        'focusDurationSaved' => __('Focus duration saved to your account.'),
+        'focusDurationSyncFailed' => __('Focus duration changed for this session, but could not be synced.'),
+        'focusDurationUpdated' => __('Focus duration updated.'),
+        'ready' => __('Ready when you are.'),
+        'focusCompleted' => __('Focus session completed! Great job.'),
+        'breakCompleted' => __('Break completed. Ready to focus again?'),
+        'stayFocused' => __('Stay focused. You got this!'),
+        'paused' => __('Session paused. Resume whenever ready.'),
+        'reset' => __('Timer reset. Ready when you are.'),
+        'focusLabel' => __('FOCUS SESSION'),
+        'shortBreakLabel' => __('SHORT BREAK'),
+        'longBreakLabel' => __('LONG BREAK'),
+    ];
+@endphp
+
 <script>
 
     document.addEventListener('DOMContentLoaded', function () {
+
+        const timerMessages = @json($timerMessages);
+
         
         const timerDisplay = document.getElementById('timer-display');
         const timerLabel = document.getElementById('timer-label');
@@ -613,42 +661,45 @@
     );
     
     
-    // Timer settings
+    // Timer preferences are loaded from the signed-in user's account.
     const MIN_FOCUS = 25;
     const MAX_FOCUS = 180;
     const STEP_FOCUS = 5;
-    
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+    const focusSaveUrl = document.querySelector('.pomodoro-panel')?.dataset.focusSaveUrl;
+    const shortBreakMinutes = Number(document.querySelector('.pomodoro-panel')?.dataset.shortBreakDuration || 5);
+    const longBreakMinutes = Number(document.querySelector('.pomodoro-panel')?.dataset.longBreakDuration || 15);
+
     let focusDurationMinutes = MIN_FOCUS;
     
-    // Load saved duration from browser
-    try {
-        const savedDuration = localStorage.getItem(
-            'zenoraFocusDuration'
-        );
-        
-        if (savedDuration !== null) {
-            focusDurationMinutes = normalizeDuration(savedDuration);
+    function normalizeDuration(value) {
+        let minutes = Number(value);
+
+        if (!Number.isFinite(minutes)) {
+            return MIN_FOCUS;
         }
-    } catch (error) {
-        focusDurationMinutes = MIN_FOCUS;
+
+        minutes = Math.min(MAX_FOCUS, Math.max(MIN_FOCUS, minutes));
+
+        return MIN_FOCUS + Math.round((minutes - MIN_FOCUS) / STEP_FOCUS) * STEP_FOCUS;
     }
-    
+
+    focusDurationMinutes = normalizeDuration(
+        document.querySelector('.pomodoro-panel')?.dataset.focusDuration || MIN_FOCUS
+    );
     focusInput.value = focusDurationMinutes;
-    
-    
+
     const modes = {
         focus: {
-            label: 'FOCUS SESSION'
+            label: timerMessages.focusLabel
         },
-        
         short: {
-            label: 'SHORT BREAK',
-            duration: 5 * 60
+            label: timerMessages.shortBreakLabel,
+            duration: shortBreakMinutes * 60
         },
-        
         long: {
-            label: 'LONG BREAK',
-            duration: 15 * 60
+            label: timerMessages.longBreakLabel,
+            duration: longBreakMinutes * 60
         }
     };
     
@@ -659,26 +710,6 @@
     let interval = null;
     let startedAt = null;
     let isCompleted = false;
-    
-    
-    // Normalize duration to minimum 25 and steps of 5
-    function normalizeDuration(value) {
-        
-        let minutes = Number(value);
-        
-        if (!Number.isFinite(minutes)) {
-            return MIN_FOCUS;
-        }
-        
-        minutes = Math.min(
-            MAX_FOCUS,
-            Math.max(MIN_FOCUS, minutes)
-        );
-        
-        return MIN_FOCUS +
-        Math.round((minutes - MIN_FOCUS) / STEP_FOCUS)
-        * STEP_FOCUS;
-    }
     
     
     // Get duration based on selected mode
@@ -692,18 +723,34 @@
     }
     
     
-    // Save duration in browser
-    function saveFocusDuration() {
-        
-        try {
-            localStorage.setItem(
-                'zenoraFocusDuration',
-                focusDurationMinutes
-            );
-        } catch (error) {
-            // Timer remains usable if browser storage is unavailable.
+    // Save the focus duration to this user's account preferences.
+    async function saveFocusDuration() {
+        if (!csrfToken || !focusSaveUrl) {
+            return;
         }
-        
+
+        try {
+            const response = await fetch(focusSaveUrl, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({
+                    focus_duration_minutes: focusDurationMinutes
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(timerMessages.preferenceSaveFailed);
+            }
+
+            timerStatus.textContent = timerMessages.focusDurationSaved;
+        } catch (error) {
+            timerStatus.textContent = timerMessages.focusDurationSyncFailed;
+        }
     }
 
 
@@ -773,7 +820,7 @@
             
             remainingSeconds = getDuration('focus');
             
-            timerStatus.textContent = 'Focus duration updated.';
+            timerStatus.textContent = timerMessages.focusDurationUpdated;
             
             updateDisplay();
             
@@ -824,7 +871,7 @@
         
         timerLabel.textContent = modes[mode].label;
 
-        timerStatus.textContent = 'Ready when you are.';
+        timerStatus.textContent = timerMessages.ready;
         
         startButton.disabled = false;
         pauseButton.disabled = true;
@@ -853,7 +900,7 @@
             isCompleted = true;
             
             timerStatus.textContent =
-            'Focus session completed! Great job.';
+            timerMessages.focusCompleted;
             
             completedCourse.value = courseSelect.value;
             
@@ -869,7 +916,7 @@
         } else {
             
             timerStatus.textContent =
-            'Break completed. Ready to focus again?';
+            timerMessages.breakCompleted;
             
         }
         
@@ -894,7 +941,7 @@
         
         updateFocusControls();
         
-        timerStatus.textContent = 'Stay focused. You got this!';
+        timerStatus.textContent = timerMessages.stayFocused;
         
         interval = setInterval(function () {
 
@@ -926,7 +973,7 @@
         pauseButton.disabled = true;
         
         timerStatus.textContent =
-        'Session paused. Resume whenever ready.';
+        timerMessages.paused;
         
         updateFocusControls();
         
@@ -950,7 +997,7 @@
         pauseButton.disabled = true;
         
         timerStatus.textContent =
-        'Timer reset. Ready when you are.';
+        timerMessages.reset;
         
         updateFocusControls();
         updateDisplay();
@@ -984,13 +1031,6 @@
         applyFocusDuration(focusInput.value);
         
     });
-    
-    focusInput.addEventListener('blur', function () {
-        
-        applyFocusDuration(focusInput.value);
-        
-    });
-    
     
     // Decrease duration
     focusMinus.addEventListener('click', function () {

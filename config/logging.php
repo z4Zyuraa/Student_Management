@@ -73,6 +73,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'otp-local' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/otp-local.log'),
+            'level' => 'notice',
+            'days' => 1,
+            'replace_placeholders' => true,
+        ],
+
         'monthly' => [
             'driver' => 'monthly',
             'path' => storage_path('logs/laravel.log'),

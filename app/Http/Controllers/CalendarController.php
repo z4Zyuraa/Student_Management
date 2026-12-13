@@ -3,51 +3,47 @@
 namespace App\Http\Controllers;
 
 use App\Models\CalendarEvent;
-use App\Models\Task;
 use App\Models\Semester;
+use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
 class CalendarController extends Controller
 {
-    // Menampilkan kalender
     public function index(Request $request)
     {
+        $userId = $request->user()->id;
         $month = $request->query('month');
 
         try {
             $currentDate = $month
                 ? Carbon::createFromFormat('Y-m', $month)->startOfMonth()
                 : now()->startOfMonth();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $currentDate = now()->startOfMonth();
         }
 
-        $startDate = $currentDate->copy()->startOfMonth()
-            ->startOfWeek(Carbon::MONDAY);
+        $startDate = $currentDate->copy()->startOfMonth()->startOfWeek(Carbon::MONDAY);
+        $endDate = $currentDate->copy()->endOfMonth()->endOfWeek(Carbon::SUNDAY);
 
-        $endDate = $currentDate->copy()->endOfMonth()
-            ->endOfWeek(Carbon::SUNDAY);
-
-        $activeSemester = Semester::where('is_active', true)
+        $activeSemester = Semester::where('user_id', $userId)
+            ->where('is_active', true)
             ->first();
 
-        // Agenda pribadi
-        $personalEvents = CalendarEvent::whereBetween(
-            'event_date',
-            [$startDate->toDateString(), $endDate->toDateString()]
-        )->get();
+        $personalEvents = CalendarEvent::where('user_id', $userId)
+            ->whereBetween('event_date', [$startDate->toDateString(), $endDate->toDateString()])
+            ->get();
 
-        // Deadline tugas yang belum selesai
         $tasks = Task::with('course')
+            ->where('user_id', $userId)
             ->whereIn('status', ['todo', 'in_progress'])
             ->whereNotNull('deadline')
             ->whereBetween('deadline', [$startDate, $endDate])
             ->get();
 
-        // Jadwal kuliah semester aktif
         $courses = $activeSemester
             ? $activeSemester->courses()
+                ->where('user_id', $userId)
                 ->whereNotNull('day_of_week')
                 ->get()
             : collect();
@@ -62,16 +58,14 @@ class CalendarController extends Controller
             'Minggu' => 0,
         ];
 
-        // Mengelompokkan semua agenda berdasarkan tanggal
         $calendarEvents = collect();
 
         foreach ($personalEvents as $event) {
-            $date = $event->event_date->toDateString();
-
             $calendarEvents->push([
                 'id' => $event->id,
-                'date' => $date,
+                'date' => $event->event_date->toDateString(),
                 'title' => $event->title,
+                'description' => $event->description,
                 'type' => $event->type,
                 'color' => $event->color,
                 'start_time' => $event->start_time,
@@ -82,10 +76,8 @@ class CalendarController extends Controller
         }
 
         foreach ($tasks as $task) {
-            $date = $task->deadline->toDateString();
-
             $calendarEvents->push([
-                'date' => $date,
+                'date' => $task->deadline->toDateString(),
                 'title' => $task->title,
                 'type' => 'task',
                 'color' => '#EFA250',
@@ -99,13 +91,11 @@ class CalendarController extends Controller
 
         foreach ($courses as $course) {
             $dayNumber = $days[$course->day_of_week] ?? null;
-
             if ($dayNumber === null) {
                 continue;
             }
 
             $date = $startDate->copy();
-
             while ($date->lte($endDate)) {
                 if ($date->dayOfWeek === $dayNumber) {
                     $calendarEvents->push([
@@ -126,23 +116,24 @@ class CalendarController extends Controller
         }
 
         $groupedEvents = $calendarEvents->groupBy('date');
-
-        // Agenda pada tanggal yang dipilih
         $selectedDate = $request->query('date')
             ? Carbon::parse($request->query('date'))
             : now();
 
-        if (
-            $selectedDate->lt($startDate) ||
-            $selectedDate->gt($endDate)
-        ) {
+        if ($selectedDate->lt($startDate) || $selectedDate->gt($endDate)) {
             $selectedDate = $currentDate->copy();
         }
 
-        $selectedEvents = $groupedEvents->get(
-            $selectedDate->toDateString(),
-            collect()
-        );
+        $selectedEvents = $groupedEvents->get($selectedDate->toDateString(), collect());
+        $editingEvent = null;
+
+        if ($request->filled('edit_event')) {
+            $editingEvent = CalendarEvent::where('user_id', $userId)
+                ->findOrFail((int) $request->query('edit_event'));
+            $selectedDate = Carbon::parse($editingEvent->event_date);
+        }
+
+        $selectedEvents = $groupedEvents->get($selectedDate->toDateString(), collect());
 
         return view('calendar.index', compact(
             'currentDate',
@@ -151,12 +142,40 @@ class CalendarController extends Controller
             'groupedEvents',
             'selectedDate',
             'selectedEvents',
-            'activeSemester'
+            'activeSemester',
+            'editingEvent'
         ));
     }
 
-    // Menambahkan agenda pribadi
     public function store(Request $request)
+    {
+        $validated = $this->validatedEvent($request);
+        $request->user()->calendarEvents()->create($validated);
+
+        return $this->redirectToEventDate($validated['event_date'], 'Event added successfully!');
+    }
+
+    public function update(Request $request, CalendarEvent $event)
+    {
+        abort_unless((int) $event->user_id === (int) $request->user()->id, 404);
+
+        $validated = $this->validatedEvent($request);
+        $event->update($validated);
+
+        return $this->redirectToEventDate($validated['event_date'], 'Event updated successfully!');
+    }
+
+    public function destroy(Request $request, CalendarEvent $event)
+    {
+        abort_unless((int) $event->user_id === (int) $request->user()->id, 404);
+
+        $eventDate = Carbon::parse($event->event_date)->toDateString();
+        $event->delete();
+
+        return $this->redirectToEventDate($eventDate, 'Event deleted successfully!');
+    }
+
+    private function validatedEvent(Request $request): array
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
@@ -166,50 +185,38 @@ class CalendarController extends Controller
             'end_time' => 'nullable|date_format:H:i',
             'type' => 'required|in:personal,exam,organization,other',
             'location' => 'nullable|string|max:255',
-            'color' => [
-                'required',
-                'regex:/^#[0-9A-Fa-f]{6}$/',
-            ],
+            'color' => 'required|regex:/^#[0-9A-Fa-f]{6}$/',
             'is_all_day' => 'nullable|boolean',
         ]);
 
-        if (
-            !empty($validated['start_time']) &&
-            !empty($validated['end_time']) &&
-            $validated['end_time'] <= $validated['start_time']
-        ) {
-            return back()->withErrors([
-                'end_time' => 'End time must be after start time.',
-            ])->withInput();
-        }
-
         $validated['is_all_day'] = $request->boolean('is_all_day');
 
-        CalendarEvent::create($validated);
+        if ($validated['is_all_day']) {
+            $validated['start_time'] = null;
+            $validated['end_time'] = null;
+        } elseif (
+            ! empty($validated['start_time']) &&
+            ! empty($validated['end_time']) &&
+            $validated['end_time'] <= $validated['start_time']
+        ) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'end_time' => 'End time must be after start time.',
+            ]);
+        }
 
-        return redirect()
-            ->route('calendar.index', [
-                'month' => Carbon::parse(
-                    $validated['event_date']
-                )->format('Y-m'),
-                'date' => $validated['event_date'],
-            ])
-            ->with('success', 'Event added successfully!');
+        $validated['description'] = $validated['description'] ?? null;
+        $validated['location'] = $validated['location'] ?? null;
+
+        return $validated;
     }
 
-    // Menghapus agenda pribadi
-    public function destroy(CalendarEvent $event)
+    private function redirectToEventDate(string $date, string $message)
     {
-        $eventDate = Carbon::parse($event->event_date)->toDateString();
-        $month = Carbon::parse($event->event_date)->format('Y-m');
-
-        $event->delete();
-
         return redirect()
             ->route('calendar.index', [
-                'month' => $month,
-                'date' => $eventDate,
+                'month' => Carbon::parse($date)->format('Y-m'),
+                'date' => $date,
             ])
-            ->with('success', 'Event deleted successfully!');
+            ->with('success', $message);
     }
 }

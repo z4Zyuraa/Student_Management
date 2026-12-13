@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Statistics')
+@section('title', __('Statistics'))
 
 @section('content')
 
@@ -10,15 +10,15 @@
     <!-- Heading -->
     <section class="dashboard-intro">
         <div>
-            <span class="eyebrow">PERFORMANCE & ANALYTICS</span>
-            <h1>Your Statistics <span>✦</span></h1>
-            <p>Track your academic progress, study habits, and financial activity.</p>
+            <span class="eyebrow">{{ __('PERFORMANCE & ANALYTICS') }}</span>
+            <h1>{{ __('Your Statistics') }} <span>✦</span></h1>
+            <p>{{ __('Track your academic progress, study habits, and financial activity.') }}</p>
         </div>
 
         <form method="GET" action="{{ route('statistics.index') }}"
             class="statistics-month-form">
 
-            <label for="statistics-month">Reporting Month</label>
+            <label for="statistics-month">{{ __('Reporting Month') }}</label>
 
             <input
                 type="month"
@@ -26,7 +26,7 @@
                 name="month"
                 value="{{ $selectedMonth->format('Y-m') }}">
 
-            <button type="submit">Apply</button>
+            <button type="submit">{{ __('Apply') }}</button>
         </form>
     </section>
 
@@ -36,7 +36,7 @@
 
         <article class="statistics-summary-card">
             <div class="statistics-card-top">
-                <span>Study Time</span>
+                <span>{{ __('Study Time') }}</span>
                 <span class="z-stat-icon icon-purple">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
@@ -50,13 +50,13 @@
                 {{ $monthlyStudyMinutes % 60 }}m
             </h2>
 
-            <p>Study time this month</p>
+            <p>{{ __('Study time this month') }}</p>
         </article>
 
 
         <article class="statistics-summary-card">
             <div class="statistics-card-top">
-                <span>Focus Sessions</span>
+                <span>{{ __('Focus Sessions') }}</span>
                 <span class="z-stat-icon icon-blue">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
@@ -67,13 +67,13 @@
 
             <h2>{{ $monthlySessionsCount }}</h2>
 
-            <p>Completed sessions this month</p>
+            <p>{{ __('Completed sessions this month') }}</p>
         </article>
 
 
         <article class="statistics-summary-card">
             <div class="statistics-card-top">
-                <span>Completed Tasks</span>
+                <span>{{ __('Completed Tasks') }}</span>
                 <span class="z-stat-icon icon-green">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
@@ -84,13 +84,13 @@
 
             <h2>{{ $monthlyCompletedTasks }}</h2>
 
-            <p>Completed during this month</p>
+            <p>{{ __('Completed during this month') }}</p>
         </article>
 
 
         <article class="statistics-summary-card">
             <div class="statistics-card-top">
-                <span>Net Cash Flow</span>
+                <span>{{ __('Net Cash Flow') }}</span>
                 <span class="z-stat-icon icon-orange">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 17l6-6 4 4 8-9"/>
@@ -103,7 +103,7 @@
                 Rp{{ number_format($monthlyNet, 0, ',', '.') }}
             </h2>
 
-            <p>Monthly income minus expenses</p>
+            <p>{{ __('Monthly income minus expenses') }}</p>
         </article>
 
     </section>
@@ -114,10 +114,10 @@
 
         <div class="z-panel-heading">
             <div>
-                <h2>Financial Overview</h2>
+                <h2>{{ __('Financial Overview') }}</h2>
                 <p>
                     Income and expenses for
-                    {{ $selectedMonth->format('F Y') }}.
+                    {{ $selectedMonth->translatedFormat('F Y') }}.
                 </p>
             </div>
         </div>
@@ -126,7 +126,7 @@
         <div class="statistics-finance-grid">
 
             <div class="statistics-finance-box">
-                <span>Total Income</span>
+                <span>{{ __('Total Income') }}</span>
 
                 <strong class="statistics-income">
                     +Rp{{ number_format($monthlyIncome, 0, ',', '.') }}
@@ -139,7 +139,7 @@
 
 
             <div class="statistics-finance-box">
-                <span>Total Expenses</span>
+                <span>{{ __('Total Expenses') }}</span>
 
                 <strong class="statistics-expense">
                     -Rp{{ number_format($monthlyExpense, 0, ',', '.') }}
@@ -156,7 +156,7 @@
         <div class="statistics-category-section">
 
             <div class="statistics-subheading">
-                <h3>Expense Categories</h3>
+                <h3>{{ __('Expense Categories') }}</h3>
                 <span>{{ $expenseCategories->count() }} categories</span>
             </div>
 
@@ -186,8 +186,8 @@
 
                 <div class="academic-empty compact-empty">
                     <span class="empty-symbol">💸</span>
-                    <h3>No expenses recorded</h3>
-                    <p>Expenses will appear here once you add transactions.</p>
+                    <h3>{{ __('No expenses recorded') }}</h3>
+                    <p>{{ __('Expenses will appear here once you add transactions.') }}</p>
                 </div>
 
             @endforelse
@@ -205,8 +205,8 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Weekly Study Activity</h2>
-                    <p>Completed focus sessions over the last seven days.</p>
+                    <h2>{{ __('Weekly Study Activity') }}</h2>
+                    <p>{{ __('Completed focus sessions over the last seven days.') }}</p>
                 </div>
             </div>
 
@@ -251,7 +251,7 @@
 
             <div class="statistics-chart-footer">
                 <span>
-                    Total this week:
+                    {{ __('Total this week:') }}
 
                     <strong>
                         {{ intdiv($weeklyStudyData->sum('minutes'), 60) }}h
@@ -268,8 +268,8 @@
 
             <div class="z-panel-heading">
                 <div>
-                    <h2>Task Overview</h2>
-                    <p>Your current task distribution.</p>
+                    <h2>{{ __('Task Overview') }}</h2>
+                    <p>{{ __('Your current task distribution.') }}</p>
                 </div>
             </div>
 
@@ -302,7 +302,7 @@
 
                 <div class="statistics-task-total">
                     <strong>{{ $taskStatusTotal }}</strong>
-                    <span>Total recorded tasks</span>
+                    <span>{{ __('Total recorded tasks') }}</span>
                 </div>
 
 
@@ -342,12 +342,12 @@
 
 
                 <div class="statistics-overdue">
-                    <span>Overdue tasks</span>
+                    <span>{{ __('Overdue tasks') }}</span>
                     <strong>{{ $totalOverdue }}</strong>
                 </div>
 
                 <div class="statistics-created">
-                    <span>Tasks created this month</span>
+                    <span>{{ __('Tasks created this month') }}</span>
                     <strong>{{ $tasksCreated }}</strong>
                 </div>
 
@@ -363,13 +363,13 @@
 
         <div class="z-panel-heading">
             <div>
-                <h2>Learning by Course</h2>
+                <h2>{{ __('Learning by Course') }}</h2>
 
                 <p>
                     @if ($activeSemester)
                         {{ $activeSemester->name }}
                         · {{ $activeSemester->academic_year }}
-                        · Study time during {{ $selectedMonth->format('F Y') }}
+                        · Study time during {{ $selectedMonth->translatedFormat('F Y') }}
                     @else
                         No active semester selected.
                     @endif
@@ -378,7 +378,7 @@
 
             <a href="{{ route('study-planner.index') }}"
                 class="z-text-link">
-                Study Planner
+                {{ __('Study Planner') }}
             </a>
         </div>
 
@@ -419,8 +419,8 @@
 
             <div class="academic-empty compact-empty">
                 <span class="empty-symbol">📚</span>
-                <h3>No course data available</h3>
-                <p>Add courses in Academic to see learning statistics.</p>
+                <h3>{{ __('No course data available') }}</h3>
+                <p>{{ __('Add courses in Academic to see learning statistics.') }}</p>
             </div>
 
         @endforelse
@@ -434,8 +434,8 @@
         <article class="z-panel statistics-panel">
             <div class="z-panel-heading">
                 <div>
-                    <h2>Calendar Activity</h2>
-                    <p>Personal events in {{ $selectedMonth->format('F Y') }}.</p>
+                    <h2>{{ __('Calendar Activity') }}</h2>
+                    <p>{{ __('Personal events in :month.', ['month' => $selectedMonth->translatedFormat('F Y')]) }}</p>
                 </div>
 
                 <span class="statistics-activity-icon">
@@ -448,13 +448,13 @@
 
             <div class="statistics-calendar-count">
                 <strong>{{ $monthlyEventCount }}</strong>
-                <span>Personal events recorded this month</span>
+                <span>{{ __('Personal events recorded this month') }}</span>
             </div>
 
             <a href="{{ route('calendar.index', [
                 'month' => $selectedMonth->format('Y-m')
             ]) }}" class="z-text-link">
-                View Calendar →
+                {{ __('View Calendar →') }}
             </a>
         </article>
 
@@ -462,8 +462,8 @@
         <article class="z-panel statistics-panel">
             <div class="z-panel-heading">
                 <div>
-                    <h2>Recent Focus Sessions</h2>
-                    <p>Latest completed sessions this month.</p>
+                    <h2>{{ __('Recent Focus Sessions') }}</h2>
+                    <p>{{ __('Latest completed sessions this month.') }}</p>
                 </div>
             </div>
 
@@ -473,11 +473,11 @@
 
                     <div>
                         <strong>
-                            {{ $session->course?->name ?? 'Personal Study' }}
+                            {{ $session->course?->name ?? __('Personal Study') }}
                         </strong>
 
                         <small>
-                            {{ $session->completed_at->format('d M · H:i') }}
+                            {{ $session->completed_at->translatedFormat('d M · H:i') }}
                         </small>
                     </div>
 
@@ -489,8 +489,8 @@
 
                 <div class="academic-empty compact-empty">
                     <span class="empty-symbol">⏱️</span>
-                    <h3>No focus sessions yet</h3>
-                    <p>Complete a Pomodoro session to see your history.</p>
+                    <h3>{{ __('No focus sessions yet') }}</h3>
+                    <p>{{ __('Complete a Pomodoro session to see your history.') }}</p>
                 </div>
 
             @endforelse
