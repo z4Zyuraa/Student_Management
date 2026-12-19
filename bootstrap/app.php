@@ -14,7 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [SetUserLocale::class, SecurityHeaders::class]);
+        // Trust EthioDeploy reverse proxy
+        $middleware->trustProxies(at: '*');
+
+        // Existing middleware
+        $middleware->web(append: [
+            SetUserLocale::class,
+            SecurityHeaders::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
