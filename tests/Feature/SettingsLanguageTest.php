@@ -33,7 +33,7 @@ class SettingsLanguageTest extends TestCase
             ->get(route('settings.index', ['section' => 'language']))
             ->assertOk()
             ->assertSee('Bahasa & Wilayah')
-            ->assertSee('Pilih bahasa yang ingin Anda gunakan di Plant3ra.')
+            ->assertSee('Pilih bahasa yang ingin Anda gunakan di Do.Add.')
             ->assertSee('lang="id"', false);
     }
 

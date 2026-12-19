@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Dashboard') | Plant3ra</title>
+    <title>@yield('title', 'Dashboard') | Do.Add</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <!-- Google Fonts - Zenora Vintage Typography -->
+    <!-- Do.Add editorial typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -23,19 +23,17 @@
     @endphp
 </head>
 <body data-theme="{{ $userPreferences?->theme ?? 'light' }}"
-    data-accent="{{ $userPreferences?->accent_color ?? 'terracotta' }}">
+    data-accent="{{ $userPreferences?->accent_color ?? 'sage' }}">
 
     <div class="app-shell">
 
         <!-- Header -->
         <header class="topbar">
 
-            <a href="{{ route('dashboard') }}" class="brand">
-                <span class="brand-mark">P</span>
-
+            <a href="{{ route('dashboard') }}" class="brand" aria-label="Do.Add — dashboard">
                 <span class="brand-copy">
-                    <strong>Plant3ra</strong>
-                    <small>STUDENT LIFE HUB</small>
+                    <strong>Do.Add</strong>
+                    <small>STUDENT LIFE, WELL ARRANGED</small>
                 </span>
             </a>
 
@@ -187,15 +185,15 @@
 
                             <div class="profile-dropdown-status">
                                 <span class="profile-status-dot"></span>
-                                {{ $currentUser->google_id ? __('Google account connected') : __('Plant3ra account') }}
+                                {{ $currentUser->google_id ? __('Google account connected') : __('Do.Add account') }}
                             </div>
 
                             <div class="profile-dropdown-divider"></div>
 
                             <a href="{{ route('settings.index') }}" class="profile-settings-link">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3"/>
-                                    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8-.1 1.7 1.7 0 0 0-1 1.5v.2h-3.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.1l-.2.1L7 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H5.7v-3.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L7 7.6l1.7-2.9.2.1a1.7 1.7 0 0 0 1.8.1 1.7 1.7 0 0 0 1-1.5v-.2h3.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.1l.2-.1 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/>
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.2.6.8 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.3.4-1.51 1Z" />
                                 </svg>
                                 <span>{{ __('Settings') }}</span>
                             </a>
@@ -215,10 +213,10 @@
                     </details>
                 @else
                     <a href="{{ route('login') }}" class="profile-summary profile-login-link">
-                        <span class="profile-avatar">P</span>
+                        <span class="profile-avatar">D</span>
                         <span class="profile-text">
                             <strong>{{ __(__('Student')) }}</strong>
-                            <small>{{ __('Sign in to Plant3ra') }}</small>
+                            <small>{{ __('Sign in to Do.Add') }}</small>
                         </span>
                         <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="m7 10 5 5 5-5"/>
@@ -238,8 +236,8 @@
         </main>
 
         <footer class="app-footer">
-            <span>&copy; {{ date('Y') }} Plant3ra</span>
-            <span>{{ __('Made for your student life.') }}</span>
+            <span>&copy; {{ date('Y') }} Do.Add</span>
+            <span>{{ __('Make room for what matters.') }}</span>
         </footer>
 
     </div>

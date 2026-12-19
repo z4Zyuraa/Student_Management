@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
@@ -8,11 +8,11 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Welcome') | Zenora</title>
+    <title>@yield('title', 'Welcome') | Do.Add</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- Zenora Vintage Typography -->
+    <!-- Do.Add editorial typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 

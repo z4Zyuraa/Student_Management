@@ -5,14 +5,13 @@
 @section('content')
 
 <div class="auth-page">
+
+    @include('components.auth.editorial-panel')
     <div class="auth-card">
 
         <div class="auth-brand">
-            <span class="auth-logo">Z</span>
-            <div>
-                <h1>Zenora</h1>
-                <small>STUDENT LIFE HUB</small>
-            </div>
+            <span class="auth-wordmark">Do.Add</span>
+            <small class="auth-brand-caption">STUDENT LIFE, WELL ARRANGED</small>
         </div>
 
         <div class="auth-heading">

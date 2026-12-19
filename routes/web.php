@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Authenticated Plant3ra pages
+| Authenticated Do.Add pages
 |--------------------------------------------------------------------------
 |
 | Every page that displays or changes personal academic, financial, calendar,

@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
 
             $table->string('theme', 20)->default('light');
-            $table->string('accent_color', 20)->default('terracotta');
+            $table->string('accent_color', 20)->default('sage');
 
             $table->boolean('notify_tasks')->default(true);
             $table->boolean('notify_classes')->default(true);

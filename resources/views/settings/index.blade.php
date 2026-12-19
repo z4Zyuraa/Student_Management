@@ -20,7 +20,7 @@
         <div>
             <span class="eyebrow">{{ __('MAKE IT YOURS') }}</span>
             <h1>{{ __('Settings') }}</h1>
-            <p>{{ __('Personalize your Plant3ra workspace and study routine.') }}</p>
+            <p>{{ __('Personalize your Do.Add workspace and study routine.') }}</p>
         </div>
         <span class="settings-saved-label">
             <span></span>
@@ -64,7 +64,7 @@
             </nav>
             <div class="settings-sidebar-note">
                 <span class="settings-note-mark">P</span>
-                <p>{{ __('Your preferences follow your account across your Plant3ra workspace.') }}</p>
+                <p>{{ __('Your preferences follow your account across your Do.Add workspace.') }}</p>
             </div>
         </aside>
 
@@ -89,7 +89,7 @@
                         <div>
                             <strong>{{ $user->name }}</strong>
                             <span>{{ $user->email ?: __('No email address added') }}</span>
-                            <small>{{ $user->google_id ? __('Google account connected') : __('Plant3ra account') }}</small>
+                            <small>{{ $user->google_id ? __('Google account connected') : __('Do.Add account') }}</small>
                         </div>
                     </div>
 
@@ -100,7 +100,7 @@
                             <label for="settings-name">{{ __('Display name') }}</label>
                             <input id="settings-name" name="name" type="text" maxlength="255" value="{{ old('name', $user->name) }}" required>
                             @error('name') <small class="settings-error">{{ $message }}</small> @enderror
-                            <small class="settings-field-help">{{ __('This name is shown in your Plant3ra profile and workspace.') }}</small>
+                            <small class="settings-field-help">{{ __('This name is shown in your Do.Add profile and workspace.') }}</small>
                         </div>
 
                         <div class="settings-field">
@@ -121,7 +121,7 @@
                         <div>
                             <span class="settings-card-kicker">{{ __('WORKSPACE LOOK') }}</span>
                             <h2>{{ __('Appearance') }}</h2>
-                            <p>{{ __('Choose the atmosphere and accent used across Plant3ra.') }}</p>
+                            <p>{{ __('Choose the atmosphere and accent used across Do.Add.') }}</p>
                         </div>
                         <span class="settings-heading-icon">◐</span>
                     </div>
@@ -154,7 +154,7 @@
                                 <label class="settings-accent-option">
                                     <input type="radio" name="accent_color" value="terracotta" @checked(old('accent_color', $preferences->accent_color) === 'terracotta')>
                                     <span class="settings-accent-swatch accent-terracotta"></span>
-                                    <span><strong>{{ __('Terracotta') }}</strong><small>{{ __('Original Plant3ra') }}</small></span>
+                                    <span><strong>{{ __('Terracotta') }}</strong><small>{{ __('Warm and grounded') }}</small></span>
                                 </label>
                                 <label class="settings-accent-option">
                                     <input type="radio" name="accent_color" value="sage" @checked(old('accent_color', $preferences->accent_color) === 'sage')>
@@ -255,7 +255,7 @@
                         <div>
                             <span class="settings-card-kicker">{{ __('LANGUAGE & REGION') }}</span>
                             <h2>{{ __('Language') }}</h2>
-                            <p>{{ __('Choose your preferred language for Plant3ra.') }}</p>
+                            <p>{{ __('Choose your preferred language for Do.Add.') }}</p>
                         </div>
                         <span class="settings-heading-icon" aria-hidden="true">文A</span>
                     </div>
@@ -284,7 +284,7 @@
                         <div>
                             <span class="settings-card-kicker">{{ __('YOUR ACCOUNT, YOUR DATA') }}</span>
                             <h2>{{ __('Privacy & security') }}</h2>
-                            <p>{{ __('Review how your Plant3ra account is connected and protected.') }}</p>
+                            <p>{{ __('Review how your Do.Add account is connected and protected.') }}</p>
                         </div>
                         <span class="settings-heading-icon">◇</span>
                     </div>
@@ -307,10 +307,10 @@
                         </div>
                     </div>
 
-                    <div class="settings-info-note"><strong>{{ __('Account data') }}</strong><span>{{ __('Your academic, task, finance, calendar, and study records are scoped to your signed-in Plant3ra account.') }}</span></div>
+                    <div class="settings-info-note"><strong>{{ __('Account data') }}</strong><span>{{ __('Your academic, task, finance, calendar, and study records are scoped to your signed-in Do.Add account.') }}</span></div>
 
                     <div class="settings-security-action">
-                        <div><strong>{{ __('Sign out from this device') }}</strong><small>{{ __('End the current Plant3ra session on this browser.') }}</small></div>
+                        <div><strong>{{ __('Sign out from this device') }}</strong><small>{{ __('End the current Do.Add session on this browser.') }}</small></div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="settings-logout-button">{{ __('Log out') }}</button>

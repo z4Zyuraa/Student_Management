@@ -12,7 +12,7 @@
         <div>
             <span class="eyebrow">{{ __('YOUR PERSONAL WORKSPACE') }}</span>
 
-            <h1>{{ __('Welcome back, Zam') }} <span>✦</span></h1>
+            <h1>{{ __('Welcome back') }}, {{ auth()->user()->name }} <span>✦</span></h1>
 
             <p>
                 {{ __('Here\'s what\'s happening with your student life today.') }}

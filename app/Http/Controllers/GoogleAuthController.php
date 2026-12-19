@@ -109,7 +109,7 @@ class GoogleAuthController extends Controller
                 $user = new User();
 
                 $user->name = $googleUser->getName()
-                    ?: 'Plant3ra Student';
+                    ?: 'Do.Add Student';
 
                 $user->email = $email;
                 $user->google_id = $googleId;

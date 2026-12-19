@@ -133,7 +133,7 @@ class NotificationCenterService
                 }
 
                 $description = $event->location
-                    ?: ($event->description ?: __('Plant3ra agenda'));
+                    ?: ($event->description ?: __('Do.Add agenda'));
 
                 $candidates->push([
                     'source_key' => 'event:' . $event->id,

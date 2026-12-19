@@ -127,7 +127,7 @@
 
             <div class="mobile-more-sheet" aria-label="{{ __('More pages') }}">
                 <div class="mobile-more-sheet__heading">
-                    <strong>{{ __('More from Plant3ra') }}</strong>
+                    <strong>{{ __('More from Do.Add') }}</strong>
                     <small>{{ __('Tools for your student life') }}</small>
                 </div>
 

@@ -23,7 +23,7 @@ class UserPreference extends Model
     protected $attributes = [
         'locale' => 'en',
         'theme' => 'light',
-        'accent_color' => 'terracotta',
+        'accent_color' => 'sage',
         'notify_tasks' => true,
         'notify_classes' => true,
         'notify_events' => true,
